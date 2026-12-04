@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freezer Truck Monitoring System | PENS Cold-Chain IoT</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        cold: {
+                            950: '#060A14',
+                            900: '#0B1120',
+                            800: '#131C31',
+                            700: '#1E293B',
+                            cyan: '#38BDF8',
+                            cyanGlow: 'rgba(56, 189, 248, 0.25)',
+                        }
+                    },
+                    animation: {
+                        'float': 'floatSlow 5s ease-in-out infinite',
+                        'fade-up': 'fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'glow-pulse': 'glowPulse 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(24px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        glowPulse: {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(56, 189, 248, 0.25)' },
+                            '50%': { boxShadow: '0 0 38px rgba(56, 189, 248, 0.55)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B1120;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        /* Pola Grid Teknis Latar Belakang */
+        .tech-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+        }
+        /* Efek Glassmorphism */
+        .glass-card {
+            background: rgba(19, 28, 49, 0.74);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.16);
+        }
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.38);
+        }
+        /* Animasi Stagger Kartu Kelompok */
+        .team-card {
+            opacity: 0;
+            animation: fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .team-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 30px -10px rgba(56, 189, 248, 0.25);
+        }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.22s; }
+        .delay-3 { animation-delay: 0.34s; }
+        .delay-4 { animation-delay: 0.46s; }
+        .delay-5 { animation-delay: 0.58s; }
+
+        /* Transisi Antar Halaman */
+        .page-transition {
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38BDF8;
+        }
+    </style>
+</head>
+<body class="tech-grid antialiased selection:bg-sky-400 selection:text-slate-950">
+
+    <!-- ========================================================================= -->
+    <!-- HALAMAN 1: WELCOME SCREEN (SAMBUTAN, PENJELASAN SINGKAT & PROFIL KELOMPOK) -->
+    <!-- ========================================================================= -->
+    <section id="welcome-page" class="min-h-screen relative flex flex-col justify-between py-10 px-4 sm:px-6 lg:px-8 overflow-hidden page-transition">
+        <!-- Efek Cahaya Latar Belakang -->
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[340px] bg-sky-500/15 blur-[130px] rounded-full pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-[340px] h-[340px] bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <!-- Top Mini Header -->
+        <div class="max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 relative z-10 animate-fade-up">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-400/15 border border-sky-400/40 flex items-center justify-center text-sky-400 animate-float">
+                    <i data-lucide="snowflake" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-white tracking-tight text-sm sm:text-base block leading-none">COLD-CHAIN <span class="text-sky-400">MONITOR</span></span>
+                    <span class="text-[11px] font-mono text-slate-400 tracking-wider">PENS • TEKNIK ELEKTRONIKA 2026</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <a href="https://github.com/mdaffarh005-arch/freezer-truck-monitoring-system" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl glass-card text-xs font-mono text-slate-300 hover:text-white transition-all">
+                    <i data-lucide="github" class="w-4 h-4 text-sky-400"></i>
+                    <span>GitHub Repo</span>
+                </a>
+                <a href="FreezerTruck_V8_Hardware3D.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sky-400/15 border border-sky-400/40 text-xs font-mono text-sky-300 hover:bg-sky-400 hover:text-slate-950 font-semibold transition-all">
+                    <i data-lucide="box" class="w-4 h-4"></i>
+                    <span>Simulasi 3D</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Konten Utama Welcome Screen -->
+        <div class="max-w-7xl w-full mx-auto my-auto py-8 relative z-10">
+            <!-- Judul & Penjelasan Singkat Proyek -->
+            <div class="text-center max-w-4xl mx-auto mb-10 animate-fade-up">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-sky-400/30 text-xs font-mono text-sky-300 mb-5 shadow-md">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>WORKSHOP MIKROKONTROLER LANJUT & TEKNIK ANTARMUKA</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-5">
+                    Selamat Datang di Project <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-sky-400 to-cyan-200">Freezer Truck Monitoring System</span>
+                </h1>
+
+                <p class="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto">
+                    Sistem pemantauan kondisi kargo rantai dingin (<em>cold chain</em>) pada suhu kritis <strong>-18°C</strong> secara <em>real-time</em> berbasis arsitektur multiprosesor <strong>Master–Slave (Arduino Mega 2560 & 2× Arduino Nano)</strong>, dilengkapi telemetri nirkabel Bluetooth HC-05, penyimpanan data MicroSD (CSV), peringatan dini buzzer/LED, serta simulasi perangkat keras 3D interaktif.
+                </p>
+
+                <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-2 text-xs font-mono text-slate-400">
+                    <span>Dosen Pengampu:</span>
+                    <span class="text-sky-300 font-semibold">Taufiqurrahman, S.ST., M.T.</span>
+                    <span class="text-slate-600">•</span>
+                    <span>Politeknik Elektronika Negeri Surabaya</span>
+                </div>
+            </div>
+
+            <!-- Grid Anggota Kelompok (Foto, Nama, NRP, Job Desk + Animasi) -->
+            <div class="mb-10">
+                <div class="flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-widest text-sky-400 mb-5 animate-fade-up delay-1">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                    <span>Tim Pengembang & Pembagian Tugas</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Anggota 1 -->
+                    <div class="team-card delay-1 glass-card rounded-3xl p-5 flex flex-col items-center text-center relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-sky-400 to-cyan-300"></div>
+                        <div class="w-24 h-24 rounded-2xl p-1 bg-gradient-to-br from-sky-400/50 to-slate-800 mb-4 shadow-lg">
+                            <img src="assets/anggota-1.jpg" alt="M. Daffa' Rizaldy"
+                                 onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=M+Daffa+Rizaldy&background=0f172a&color=38bdf8&size=200&bold=true';"
+                                 class="w-full h-full object-cover rounded-xl bg-slate-900">
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-sky-400/15 border border-sky-400/30 text-[11px] font-mono text-sky-300 mb-2">
+                            NRP 2124600004
+                        </span>
+                        <h3 class="text-base font-bold text-white">M. Daffa' Rizaldy</h3>
+                        <div class="mt-3 pt-3 border-t border-slate-800/90 w-full">
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Job Desk</span>
+                            <p class="text-xs text-slate-200 font-medium leading-relaxed">
+                                Arsitektur Master Controller, Integrasi Firmware & Sistem Telemetri
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Anggota 2 -->
+                    <div class="team-card delay-2 glass-card rounded-3xl p-5 flex flex-col items-center text-center relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 to-emerald-300"></div>
+                        <div class="w-24 h-24 rounded-2xl p-1 bg-gradient-to-br from-cyan-400/50 to-slate-800 mb-4 shadow-lg">
+                            <img src="assets/anggota-2.jpg" alt="A. Rafie Febriansyah"
+                                 onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=A+Rafie+Febriansyah&background=0f172a&color=22d3ee&size=200&bold=true';"
+                                 class="w-full h-full object-cover rounded-xl bg-slate-900">
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-cyan-400/15 border border-cyan-400/30 text-[11px] font-mono text-cyan-300 mb-2">
+                            NRP 2124600011
+                        </span>
+                        <h3 class="text-base font-bold text-white">A. Rafie Febriansyah</h3>
+                        <div class="mt-3 pt-3 border-t border-slate-800/90 w-full">
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Job Desk</span>
+                            <p class="text-xs text-slate-200 font-medium leading-relaxed">
+                                Desain Skematik & Layout PCB, Perakitan Perangkat Keras & Sensor
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Anggota 3 -->
+                    <div class="team-card delay-3 glass-card rounded-3xl p-5 flex flex-col items-center text-center relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-400 to-sky-300"></div>
+                        <div class="w-24 h-24 rounded-2xl p-1 bg-gradient-to-br from-emerald-400/50 to-slate-800 mb-4 shadow-lg">
+                            <img src="assets/anggota-3.jpg" alt="M. Daffa Aditya A."
+                                 onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=M+Daffa+Aditya&background=0f172a&color=34d399&size=200&bold=true';"
+                                 class="w-full h-full object-cover rounded-xl bg-slate-900">
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-[11px] font-mono text-emerald-300 mb-2">
+                            NRP 2124600014
+                        </span>
+                        <h3 class="text-base font-bold text-white">M. Daffa Aditya A.</h3>
+                        <div class="mt-3 pt-3 border-t border-slate-800/90 w-full">
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Job Desk</span>
+                            <p class="text-xs text-slate-200 font-medium leading-relaxed">
+                                Pengembangan Simulasi 3D Hardware, Antarmuka GUI & Web Showcase
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Anggota 4 -->
+                    <div class="team-card delay-4 glass-card rounded-3xl p-5 flex flex-col items-center text-center relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-indigo-400 to-sky-300"></div>
+                        <div class="w-24 h-24 rounded-2xl p-1 bg-gradient-to-br from-indigo-400/50 to-slate-800 mb-4 shadow-lg">
+                            <img src="assets/anggota-4.jpg" alt="Siti Nur Fadilla"
+                                 onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Siti+Nur+Fadilla&background=0f172a&color=818cf8&size=200&bold=true';"
+                                 class="w-full h-full object-cover rounded-xl bg-slate-900">
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-indigo-400/15 border border-indigo-400/30 text-[11px] font-mono text-indigo-300 mb-2">
+                            NRP 2124600029
+                        </span>
+                        <h3 class="text-base font-bold text-white">Siti Nur Fadilla</h3>
+                        <div class="mt-3 pt-3 border-t border-slate-800/90 w-full">
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Job Desk</span>
+                            <p class="text-xs text-slate-200 font-medium leading-relaxed">
+                                Akuisisi Node Slave, Pengujian Kalibrasi, Data Logging & Dokumentasi
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Masuk ke Halaman Utama (Sederhana & Elegan) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up delay-5">
+                <button onclick="enterMainPage()" class="group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-sky-400 text-slate-950 font-extrabold text-sm sm:text-base hover:bg-sky-300 transition-all animate-glow-pulse cursor-pointer">
+                    <span>Jelajahi Sistem & Dokumentasi</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom Mini Note -->
+        <div class="max-w-7xl w-full mx-auto text-center text-[11px] font-mono text-slate-500 relative z-10">
+            UNIT ID: SM-FR20048 • POLITEKNIK ELEKTRONIKA NEGERI SURABAYA
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- HALAMAN 2: HALAMAN UTAMA (DETAIL SISTEM, DOKUMENTASI PCB & LINK SIMULASI) -->
+    <!-- ========================================================================= -->
+    <div id="main-page" class="hidden opacity-0 page-transition">
+
+        <!-- ==================== NAVBAR ==================== -->
+        <header class="fixed top-0 inset-x-0 z-50 glass-card border-b border-sky-400/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <!-- Brand -->
+                    <a href="#top-main" class="flex items-center gap-3 group">
+                        <div class="w-9 h-9 rounded-xl bg-sky-400/10 border border-sky-400/40 flex items-center justify-center text-sky-400 group-hover:bg-sky-400 group-hover:text-slate-950 transition-all">
+                            <i data-lucide="snowflake" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="font-bold text-white tracking-tight text-sm sm:text-base block leading-none">COLD-CHAIN <span class="text-sky-400">MONITOR</span></span>
+                            <span class="text-[10px] font-mono text-slate-400 tracking-wider">PENS • TEKNIK ELEKTRONIKA</span>
+                        </div>
+                    </a>
+
+                    <!-- Desktop Menu -->
+                    <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+                        <button onclick="backToWelcome()" class="hover:text-sky-400 transition-colors flex items-center gap-1.5 text-slate-400">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                            Profil Tim
+                        </button>
+                        <a href="#ringkasan" class="hover:text-sky-400 transition-colors">Ringkasan</a>
+                        <a href="#arsitektur" class="hover:text-sky-400 transition-colors">Arsitektur</a>
+                        <a href="#dokumentasi-pcb" class="hover:text-sky-400 transition-colors">Hasil & PCB</a>
+                        <a href="#komponen" class="hover:text-sky-400 transition-colors">Komponen</a>
+                        <a href="FreezerTruck_V8_Hardware3D.html" class="hover:text-sky-300 transition-colors flex items-center gap-1.5 text-sky-400 font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+                            Simulasi 3D Live
+                        </a>
+                    </nav>
+
+                    <!-- CTA & GitHub & Mobile Toggle -->
+                    <div class="flex items-center gap-2.5">
+                        <a href="https://github.com/mdaffarh005-arch/freezer-truck-monitoring-system" target="_blank" rel="noopener noreferrer" title="Lihat Kode di GitHub" class="inline-flex items-center justify-center p-2.5 rounded-xl glass-card text-slate-300 hover:text-white transition-all">
+                            <i data-lucide="github" class="w-4 h-4 text-sky-400"></i>
+                        </a>
+                        <a href="FreezerTruck_V8_Hardware3D.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-400 text-slate-950 font-semibold text-xs sm:text-sm hover:bg-sky-300 transition-all shadow-lg shadow-sky-400/20">
+                            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                            Buka Simulasi 3D
+                        </a>
+                        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800" aria-label="Menu">
+                            <i data-lucide="menu" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-slate-900/95 border-b border-sky-400/20 px-4 pt-2 pb-4 space-y-2">
+                <button onclick="backToWelcome()" class="w-full text-left block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-sky-400">← Kembali ke Profil Tim</button>
+                <a href="#ringkasan" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-sky-400">Ringkasan Sistem</a>
+                <a href="#arsitektur" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-sky-400">Arsitektur Sistem</a>
+                <a href="#dokumentasi-pcb" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-sky-400">Hasil & Layout PCB</a>
+                <a href="#komponen" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-sky-400">Komponen & Protokol</a>
+                <a href="FreezerTruck_V8_Hardware3D.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-sky-400 bg-sky-400/10">Buka Simulasi 3D Hardware</a>
+                <a href="https://github.com/mdaffarh005-arch/freezer-truck-monitoring-system" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800">Repository GitHub</a>
+            </div>
+        </header>
+
+        <!-- ==================== HERO SECTION HALAMAN 2 ==================== -->
+        <section id="top-main" class="relative pt-28 pb-16 sm:pt-36 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+            <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[520px] h-[300px] bg-sky-500/15 blur-[120px] rounded-full pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto relative z-10">
+                <div class="text-center max-w-4xl mx-auto">
+                    <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-sky-400/30 text-xs font-mono text-sky-300 mb-6 shadow-md">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>ID UNIT: <strong>SM-FR20048</strong></span>
+                        <span class="text-slate-600">|</span>
+                        <span>AREA PENDINGIN UTAMA (-18°C)</span>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight mb-5">
+                        Arsitektur, Realisasi PCB & <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-sky-400 to-cyan-200">Simulasi Perangkat Keras</span>
+                    </h2>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl mx-auto">
+                        Dokumentasi lengkap perancangan sistem rantai dingin (<em>cold chain</em>), topologi komunikasi Master–Slave, realisasi rangkaian PCB, serta akses langsung ke simulator interaktif.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="FreezerTruck_V8_Hardware3D.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-sky-400 text-slate-950 font-bold text-sm sm:text-base hover:bg-sky-300 transition-all shadow-xl shadow-sky-400/20">
+                            <i data-lucide="monitor-play" class="w-5 h-5"></i>
+                            Jalankan Simulasi 3D Hardware
+                        </a>
+                        <a href="https://github.com/mdaffarh005-arch/freezer-truck-monitoring-system" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl glass-card text-white font-semibold text-sm sm:text-base hover:bg-slate-800/80 transition-all">
+                            <i data-lucide="github" class="w-5 h-5 text-sky-400"></i>
+                            Source Code di GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Telemetry Highlights -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-14 max-w-5xl mx-auto">
+                    <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+                        <div class="text-xs font-mono text-slate-400 mb-1">ACUAN SUHU BEKU</div>
+                        <div class="text-2xl sm:text-3xl font-extrabold font-mono text-sky-400">-18.0°C</div>
+                        <div class="text-xs text-slate-400 mt-1">Sensor Digital DS18B20</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+                        <div class="text-xs font-mono text-slate-400 mb-1">ARSITEKTUR NODE</div>
+                        <div class="text-2xl sm:text-3xl font-extrabold font-mono text-white">1 Master : 2 Slave</div>
+                        <div class="text-xs text-slate-400 mt-1">Mega 2560 & 2× Nano</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+                        <div class="text-xs font-mono text-slate-400 mb-1">DATA LOGGER</div>
+                        <div class="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-400">CSV / SPI</div>
+                        <div class="text-xs text-slate-400 mt-1">Penyimpanan Lokal MicroSD</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+                        <div class="text-xs font-mono text-slate-400 mb-1">TELEMETRI GUI</div>
+                        <div class="text-2xl sm:text-3xl font-extrabold font-mono text-amber-400">9600 bps</div>
+                        <div class="text-xs text-slate-400 mt-1">Bluetooth HC-05 SPP</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 01. RINGKASAN: LATAR BELAKANG & SOLUSI ==================== -->
+        <section id="ringkasan" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-10">
+                    <span class="text-xs font-mono uppercase tracking-widest text-sky-400">01 // Urgensi Rantai Dingin</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Latar Belakang & Solusi Sistem</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-5">
+                                <i data-lucide="thermometer-snowflake" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Kondisi Kritis (-18°C)</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Produk pangan beku seperti daging wajib dijaga stabil pada suhu sekitar <strong>-18°C</strong> sepanjang proses distribusi untuk mempertahankan mutu, keamanan pangan, tekstur, dan masa simpan.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-800 text-xs font-mono text-sky-400">
+                            STANDAR COLD CHAIN LOGISTICS
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-5">
+                                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Permasalahan Lapangan</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Fluktuasi suhu akibat gangguan kompresor pendingin maupun pintu boks yang terbuka tanpa terpantau dapat merusak kualitas kargo. Pemantauan manual tidak menyediakan riwayat data yang kontinu.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-800 text-xs font-mono text-amber-400">
+                            RISIKO KERUSAKAN MUATAN
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mb-5">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Solusi Terintegrasi</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Memantau suhu, arus beban, status pintu, dan level RH secara <em>real-time</em>, mencatat log perjalanan ke <strong>MicroSD (CSV)</strong>, menampilkan info pada <strong>LCD 16×2</strong>, serta memicu alarm <strong>Buzzer & LED</strong> saat anomali.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-800 text-xs font-mono text-emerald-400">
+                            REAL-TIME TELEMETRY & LOGGING
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 02. ARSITEKTUR MULTIPROSESOR ==================== -->
+        <section id="arsitektur" class="py-16 px-4 sm:px-6 lg:px-8 bg-slate-950/50 border-t border-slate-800/80">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">02 // Topologi Perangkat Keras</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Arsitektur Multiprosesor Master–Slave</h2>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-md">
+                        Klik salah satu node di bawah untuk melihat rincian tugas akuisisi sensor, jalur pin, dan protokol komunikasinya.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Kolom Kiri: Slave 1 & Slave 2 -->
+                    <div class="lg:col-span-4 flex flex-col gap-5">
+                        <button onclick="selectNode('slave1')" id="node-btn-slave1" class="node-card text-left glass-card rounded-2xl p-5 border-2 border-sky-400 bg-sky-400/5 transition-all">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-md bg-sky-400/20 text-sky-300 font-mono text-xs font-bold">SLAVE 1 (NODE S1)</span>
+                                <span class="text-xs font-mono text-slate-400">Arduino Nano</span>
+                            </div>
+                            <h3 class="text-base font-bold text-white mb-2">Akuisisi Suhu & Arus Beban</h3>
+                            <ul class="space-y-1.5 text-xs text-slate-300">
+                                <li class="flex items-center gap-2"><i data-lucide="thermometer" class="w-3.5 h-3.5 text-sky-400"></i> Sensor Suhu DS18B20 (1-Wire, Pin D2)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="zap" class="w-3.5 h-3.5 text-amber-400"></i> Sensor Arus ACS712 5A (ADC Analog)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="sliders" class="w-3.5 h-3.5 text-purple-400"></i> Trimpot RV1 10kΩ (Simulasi Beban A0)</li>
+                            </ul>
+                        </button>
+
+                        <button onclick="selectNode('slave2')" id="node-btn-slave2" class="node-card text-left glass-card rounded-2xl p-5 border border-slate-700/80 transition-all">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-md bg-cyan-400/20 text-cyan-300 font-mono text-xs font-bold">SLAVE 2 (NODE S2)</span>
+                                <span class="text-xs font-mono text-slate-400">Arduino Nano</span>
+                            </div>
+                            <h3 class="text-base font-bold text-white mb-2">Akuisisi Suhu Ruang & Status Pintu</h3>
+                            <ul class="space-y-1.5 text-xs text-slate-300">
+                                <li class="flex items-center gap-2"><i data-lucide="thermometer" class="w-3.5 h-3.5 text-sky-400"></i> Sensor Suhu DS18B20 (1-Wire, Pin D2)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="door-closed" class="w-3.5 h-3.5 text-emerald-400"></i> Reed Switch Magnetik (Digital D3)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="droplets" class="w-3.5 h-3.5 text-blue-400"></i> Trimpot RV2 1kΩ / Sensor RH (Pin A0)</li>
+                            </ul>
+                        </button>
+                    </div>
+
+                    <!-- Kolom Tengah: Master Node -->
+                    <div class="lg:col-span-4 flex flex-col justify-center">
+                        <button onclick="selectNode('master')" id="node-btn-master" class="node-card h-full text-left glass-card rounded-2xl p-6 border border-slate-700/80 transition-all flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute -right-6 -top-6 w-28 h-28 bg-sky-400/10 rounded-full blur-xl pointer-events-none"></div>
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2.5 py-1 rounded-md bg-emerald-400/20 text-emerald-300 font-mono text-xs font-bold">MASTER CONTROLLER</span>
+                                    <span class="text-xs font-mono text-slate-400">ATmega2560</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-white mb-2">Arduino Mega 2560</h3>
+                                <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                    Mengumpulkan dan memvalidasi paket data UART dari kedua Slave dengan mekanisme <em>timeout</em>, menampilkan informasi lokal, merekam log, dan mengendalikan sistem alarm.
+                                </p>
+                                <div class="space-y-2 text-xs text-slate-200 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">Display Lokal:</span>
+                                        <span class="font-mono text-sky-300">LCD 16×2 (I²C)</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">Data Logger:</span>
+                                        <span class="font-mono text-emerald-300">MicroSD (SPI)</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">Peringatan Dini:</span>
+                                        <span class="font-mono text-rose-300">Buzzer & LED Status</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">Catu Daya:</span>
+                                        <span class="font-mono text-amber-300">USB Type-C 5V + Fuse</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                                <span>UART MULTI-PORT</span>
+                                <span class="text-sky-400">TX/RX → HC-05</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Kolom Kanan: Telemetry & Detail Panel -->
+                    <div class="lg:col-span-4 flex flex-col gap-5">
+                        <button onclick="selectNode('gui')" id="node-btn-gui" class="node-card text-left glass-card rounded-2xl p-5 border border-slate-700/80 transition-all">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-md bg-purple-400/20 text-purple-300 font-mono text-xs font-bold">WIRELESS & GUI</span>
+                                <span class="text-xs font-mono text-slate-400">9600 Baud</span>
+                            </div>
+                            <h3 class="text-base font-bold text-white mb-2">Bluetooth HC-05 → Komputer</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Transmisi nirkabel Serial Port Profile (SPP) menuju antarmuka GUI untuk pemantauan jarak dekat oleh pengemudi maupun admin logistik secara visual.
+                            </p>
+                        </button>
+
+                        <div id="node-inspector" class="glass-card rounded-2xl p-5 bg-slate-900/90 border border-sky-400/30 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 text-xs font-mono text-sky-400 mb-2">
+                                    <i data-lucide="info" class="w-4 h-4"></i>
+                                    <span id="inspector-badge">DETAIL NODE: SLAVE 1</span>
+                                </div>
+                                <h4 id="inspector-title" class="text-sm font-bold text-white mb-2">Sensor Suhu & Arus Kompresor</h4>
+                                <p id="inspector-desc" class="text-xs text-slate-300 leading-relaxed">
+                                    Membaca suhu ruang pendingin via sensor digital DS18B20 (pull-up 4,7kΩ) dan memantau konsumsi arus beban 12V menggunakan modul ACS712 varian 5A (sensitivitas 185 mV/A) yang terhubung ke pin ADC Arduino Nano sebelum dikirim melalui UART TX (D1).
+                                </p>
+                            </div>
+                            <div class="mt-4 bg-slate-950 rounded-lg p-2.5 border border-slate-800">
+                                <div class="text-[10px] font-mono text-slate-500 mb-1">CONTOH FORMAT PAKET UART:</div>
+                                <code id="inspector-packet" class="text-xs font-mono text-emerald-400 break-all">S1,TEMP,-18.5,CURR,2.35,LOAD,21</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 03. DOKUMENTASI HASIL & LAYOUT PCB ==================== -->
+        <section id="dokumentasi-pcb" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">03 // Realisasi Perangkat Keras</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Dokumentasi Hasil, Skematik & Layout PCB</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 max-w-md">
+                        Klik pada kartu gambar untuk memperbesar tampilan detail jalur routing PCB dan hasil perakitan sistem.
+                    </p>
+                </div>
+
+                <!-- Grid Foto Hasil & PCB -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Foto 1: Skematik Rangkaian PCB -->
+                    <div onclick="openLightbox('assets/skematik-pcb.jpg', 'Skematik Rangkaian Sistem Master–Slave', 'Rancangan skematik koneksi Arduino Mega 2560, 2× Arduino Nano, sensor DS18B20, ACS712, Reed Switch, MicroSD SPI, LCD I2C, dan Bluetooth HC-05.')"
+                         class="group cursor-pointer glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all hover:-translate-y-1.5">
+                        <div>
+                            <div class="relative aspect-video bg-slate-900 overflow-hidden border-b border-slate-800">
+                                <img src="assets/skematik-pcb.jpg" alt="Skematik Rangkaian PCB"
+                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <!-- Placeholder jika file gambar belum diupload -->
+                                <div class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-900 to-slate-950">
+                                    <div class="w-12 h-12 rounded-2xl bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-3">
+                                        <i data-lucide="cpu" class="w-6 h-6"></i>
+                                    </div>
+                                    <span class="text-xs font-mono text-sky-300 font-semibold">assets/skematik-pcb.jpg</span>
+                                    <span class="text-[11px] text-slate-500 mt-1">Unggah foto skematik dengan nama ini</span>
+                                </div>
+                                <div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/80 backdrop-blur text-[10px] font-mono text-sky-300 border border-sky-400/30 flex items-center gap-1">
+                                    <i data-lucide="zoom-in" class="w-3 h-3"></i>
+                                    <span>Perbesar</span>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <span class="text-[11px] font-mono text-sky-400">DOKUMENTASI #01</span>
+                                <h3 class="text-base font-bold text-white mt-1 mb-2">Skematik Rangkaian PCB</h3>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Diagram skematik kelistrikan lengkap meliputi jalur catu daya 5V Type-C bersekring (fuse), pull-up bus 1-Wire 4,7kΩ, pembagi tegangan, serta antarmuka UART, I²C, dan SPI.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-4 text-[11px] font-mono text-slate-500 flex items-center justify-between">
+                            <span>SCHEMATIC CAPTURE</span>
+                            <span class="text-sky-400">MASTER & SLAVE</span>
+                        </div>
+                    </div>
+
+                    <!-- Foto 2: Layout Routing PCB -->
+                    <div onclick="openLightbox('assets/layout-pcb.jpg', 'Layout & Routing Jalur PCB', 'Desain tata letak komponen (placement) dan jalur tembaga (routing) PCB beserta penempatan terminal blok sensor dan pin header modul.')"
+                         class="group cursor-pointer glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all hover:-translate-y-1.5">
+                        <div>
+                            <div class="relative aspect-video bg-slate-900 overflow-hidden border-b border-slate-800">
+                                <img src="assets/layout-pcb.jpg" alt="Layout Routing PCB"
+                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-900 to-slate-950">
+                                    <div class="w-12 h-12 rounded-2xl bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mb-3">
+                                        <i data-lucide="layers" class="w-6 h-6"></i>
+                                    </div>
+                                    <span class="text-xs font-mono text-emerald-300 font-semibold">assets/layout-pcb.jpg</span>
+                                    <span class="text-[11px] text-slate-500 mt-1">Unggah foto layout PCB dengan nama ini</span>
+                                </div>
+                                <div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/80 backdrop-blur text-[10px] font-mono text-emerald-300 border border-emerald-400/30 flex items-center gap-1">
+                                    <i data-lucide="zoom-in" class="w-3 h-3"></i>
+                                    <span>Perbesar</span>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <span class="text-[11px] font-mono text-emerald-400">DOKUMENTASI #02</span>
+                                <h3 class="text-base font-bold text-white mt-1 mb-2">Layout & Routing Jalur PCB</h3>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Tata letak jalur PCB yang dirancang ringkas dan terorganisir untuk meminimalkan derau sinyal analog ADC serta mempermudah pemasangan konektor sensor lapangan.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-4 text-[11px] font-mono text-slate-500 flex items-center justify-between">
+                            <span>PCB BOARD LAYOUT</span>
+                            <span class="text-emerald-400">TOP / BOTTOM LAYER</span>
+                        </div>
+                    </div>
+
+                    <!-- Foto 3: Hasil Perakitan Alat Fisik -->
+                    <div onclick="openLightbox('assets/hasil-alat.jpg', 'Hasil Realisasi & Pengujian Perangkat Keras', 'Foto hasil akhir perakitan board PCB, penyolderan komponen, display LCD 16×2, serta pengujian telemetri suhu beku dan status pintu.')"
+                         class="group cursor-pointer glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all hover:-translate-y-1.5">
+                        <div>
+                            <div class="relative aspect-video bg-slate-900 overflow-hidden border-b border-slate-800">
+                                <img src="assets/hasil-alat.jpg" alt="Hasil Realisasi Hardware"
+                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-900 to-slate-950">
+                                    <div class="w-12 h-12 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-3">
+                                        <i data-lucide="camera" class="w-6 h-6"></i>
+                                    </div>
+                                    <span class="text-xs font-mono text-amber-300 font-semibold">assets/hasil-alat.jpg</span>
+                                    <span class="text-[11px] text-slate-500 mt-1">Unggah foto hasil alat dengan nama ini</span>
+                                </div>
+                                <div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/80 backdrop-blur text-[10px] font-mono text-amber-300 border border-amber-400/30 flex items-center gap-1">
+                                    <i data-lucide="zoom-in" class="w-3 h-3"></i>
+                                    <span>Perbesar</span>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <span class="text-[11px] font-mono text-amber-400">DOKUMENTASI #03</span>
+                                <h3 class="text-base font-bold text-white mt-1 mb-2">Hasil Perakitan & Pengujian Alat</h3>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Realisasi fisik perangkat keras setelah proses fabrikasi PCB, pemasangan mikrokontroler, pengujian pembacaan sensor, serta verifikasi pengiriman data ke GUI.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-4 text-[11px] font-mono text-slate-500 flex items-center justify-between">
+                            <span>HARDWARE PROTOTYPE</span>
+                            <span class="text-amber-400">VERIFIED</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 04. KATALOG KOMPONEN & PROTOKOL KOMUNIKASI ==================== -->
+        <section id="komponen" class="py-16 px-4 sm:px-6 lg:px-8 bg-slate-950/50 border-t border-slate-800/80">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">04 // Spesifikasi Teknis</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">16 Komponen & Protokol Komunikasi</h2>
+                    </div>
+
+                    <!-- Tab Switcher -->
+                    <div class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-800">
+                        <button onclick="switchSpecTab('komponen')" id="tab-btn-komponen" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sky-400 text-slate-950 transition-all">
+                            Daftar 16 Komponen
+                        </button>
+                        <button onclick="switchSpecTab('protokol')" id="tab-btn-protokol" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">
+                            5 Protokol Komunikasi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab 1: Grid 16 Komponen -->
+                <div id="tab-content-komponen" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+                <!-- Tab 2: 5 Protokol Komunikasi -->
+                <div id="tab-content-protokol" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="glass-card rounded-2xl p-5">
+                        <div class="text-xs font-mono text-sky-400 mb-1">PROTOKOL #1</div>
+                        <h3 class="text-lg font-bold text-white mb-2">1-Wire Bus (DS18B20)</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Komunikasi serial satu jalur data ditambah ground untuk membaca sensor suhu digital DS18B20 dengan resolusi hingga 12-bit dan resistor pull-up 4,7 kΩ.
+                        </p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5">
+                        <div class="text-xs font-mono text-amber-400 mb-1">PROTOKOL #2</div>
+                        <h3 class="text-lg font-bold text-white mb-2">ADC 10-Bit (ACS712 & Trimpot)</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Mengubah tegangan analog 0–5V menjadi kode digital 0–1023 (resolusi ~4,88 mV/step) untuk menghitung arus beban Hall-Effect dan simulasi kelembapan.
+                        </p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5">
+                        <div class="text-xs font-mono text-emerald-400 mb-1">PROTOKOL #3</div>
+                        <h3 class="text-lg font-bold text-white mb-2">UART Serial (9600 bps)</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Komunikasi asinkron TX/RX antar Arduino Nano (Slave 1 & 2) ke port serial perangkat keras Arduino Mega 2560, serta dari Master menuju Bluetooth HC-05.
+                        </p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5">
+                        <div class="text-xs font-mono text-purple-400 mb-1">PROTOKOL #4</div>
+                        <h3 class="text-lg font-bold text-white mb-2">I²C / TWI (LCD 16×2)</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Menggunakan dua jalur sinkron SDA (Pin 20) dan SCL (Pin 21) pada Arduino Mega melalui modul ekspander PCF8574 untuk menghemat penggunaan pin I/O.
+                        </p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5">
+                        <div class="text-xs font-mono text-cyan-400 mb-1">PROTOKOL #5</div>
+                        <h3 class="text-lg font-bold text-white mb-2">SPI Bus (Modul MicroSD)</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Antarmuka kecepatan tinggi (MOSI 51, MISO 50, SCK 52, CS 53) untuk mencatat riwayat telemetri sensor secara non-volatil dalam format file CSV.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 05. TIM PENYUSUN & GITHUB OPEN SOURCE (TANPA KARTU KANAN) ==================== -->
+        <section id="tim" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
+            <div class="max-w-5xl mx-auto">
+                <div class="glass-card rounded-3xl p-6 sm:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-sky-400/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-mono text-sky-400 block">POLITEKNIK ELEKTRONIKA NEGERI SURABAYA</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-white">Tim Pengembang Proyek</h3>
+                            </div>
+                        </div>
+
+                        <a href="https://github.com/mdaffarh005-arch/freezer-truck-monitoring-system" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-sky-400/30 text-xs font-mono text-sky-300 transition-all">
+                            <i data-lucide="github" class="w-4 h-4"></i>
+                            <span>mdaffarh005-arch/freezer-truck-monitoring-system</span>
+                        </a>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-300 mb-6 leading-relaxed">
+                        Disusun untuk memenuhi proyek mata kuliah <strong>Workshop Mikrokontroler Lanjut dan Teknik Antarmuka</strong> — Program Studi Sarjana Terapan Teknik Elektronika, Departemen Teknik Elektro (2026).
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+                        <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-bold text-white">M. Daffa' Rizaldy</div>
+                                <div class="text-xs font-mono text-slate-400">NRP 2124600004 • Master & Firmware</div>
+                            </div>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-400/10 text-sky-400">004</span>
+                        </div>
+                        <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-bold text-white">A. Rafie Febriansyah</div>
+                                <div class="text-xs font-mono text-slate-400">NRP 2124600011 • PCB & Hardware</div>
+                            </div>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-400/10 text-sky-400">011</span>
+                        </div>
+                        <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-bold text-white">M. Daffa Aditya A.</div>
+                                <div class="text-xs font-mono text-slate-400">NRP 2124600014 • Simulasi 3D & Web</div>
+                            </div>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-400/10 text-sky-400">014</span>
+                        </div>
+                        <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-bold text-white">Siti Nur Fadilla</div>
+                                <div class="text-xs font-mono text-slate-400">NRP 2124600029 • Slave & Data Logger</div>
+                            </div>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-400/10 text-sky-400">029</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span class="text-slate-400">Dosen Pengampu: <strong class="text-white">Taufiqurrahman, S.ST., M.T.</strong></span>
+                        <a href="FreezerTruck_V8_Hardware3D.html" class="text-sky-400 hover:text-sky-300 font-mono font-semibold flex items-center gap-1">
+                            <span>Lanjut ke Simulasi 3D Hardware</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FOOTER ==================== -->
+        <footer class="py-8 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 text-center text-xs text-slate-500">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p>© 2026 Cold Storage & Freezer Truck Monitoring System — Teknik Elektronika PENS.</p>
+                <div class="flex items-center gap-4 font-mono text-slate-400">
+                    <a href="https://github.com/mdaffarh005-arch/freezer-truck-monitoring-system" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">GitHub</a>
+                    <span>•</span>
+                    <a href="FreezerTruck_V8_Hardware3D.html" class="hover:text-sky-400 transition-colors">Simulasi 3D</a>
+                    <span>•</span>
+                    <span>UNIT: SM-FR20048</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== MODAL LIGHTBOX UNTUK ZOOM FOTO PCB ==================== -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="glass-card rounded-3xl max-w-4xl w-full overflow-hidden border border-sky-400/30 shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800">
+                <h4 id="lightbox-title" class="font-bold text-white text-sm sm:text-base">Judul Dokumentasi</h4>
+                <button onclick="closeLightbox()" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="bg-slate-950 flex items-center justify-center max-h-[65vh] overflow-hidden">
+                <img id="lightbox-img" src="" alt="Preview Dokumentasi" class="max-h-[65vh] w-auto object-contain">
+            </div>
+            <div class="p-4 sm:px-6 bg-slate-900/90 text-xs text-slate-300" id="lightbox-desc"></div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Inisialisasi Lucide Icons
+        lucide.createIcons();
+
+        // Navigasi dari Halaman 1 (Welcome) ke Halaman 2 (Utama)
+        function enterMainPage() {
+            const welcome = document.getElementById('welcome-page');
+            const main = document.getElementById('main-page');
+
+            welcome.classList.add('opacity-0', '-translate-y-4');
+            setTimeout(() => {
+                welcome.classList.add('hidden');
+                main.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                requestAnimationFrame(() => {
+                    main.classList.remove('opacity-0');
+                });
+            }, 350);
+        }
+
+        // Kembali ke Halaman 1 (Profil Tim)
+        function backToWelcome() {
+            const welcome = document.getElementById('welcome-page');
+            const main = document.getElementById('main-page');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu) mobileMenu.classList.add('hidden');
+
+            main.classList.add('opacity-0');
+            setTimeout(() => {
+                main.classList.add('hidden');
+                welcome.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                requestAnimationFrame(() => {
+                    welcome.classList.remove('opacity-0', '-translate-y-4');
+                });
+            }, 350);
+        }
+
+        // Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Lightbox Preview Foto PCB & Hasil
+        function openLightbox(src, title, desc) {
+            const modal = document.getElementById('lightbox-modal');
+            const img = document.getElementById('lightbox-img');
+            document.getElementById('lightbox-title').textContent = title;
+            document.getElementById('lightbox-desc').textContent = desc;
+            img.src = src;
+            img.onerror = function() {
+                this.onerror = null;
+                this.src = 'https://placehold.co/900x500/0f172a/38bdf8?text=' + encodeURIComponent(title + ' (Unggah file ke ' + src + ')');
+            };
+            modal.classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+        // Data 16 Komponen Perangkat Keras
+        const componentsList = [
+            { no: "01", name: "Arduino Mega 2560", role: "Master Node Controller", desc: "Mikrokontroler ATmega2560 pusat pengolah paket UART, LCD, MicroSD, & alarm." },
+            { no: "02", name: "Arduino Nano (2 Unit)", role: "Slave 1 & Slave 2", desc: "Mikrokontroler ATmega328P ringkas untuk akuisisi sensor lokal dekat titik ukur." },
+            { no: "03", name: "Sensor Suhu DS18B20", role: "Pengukur Suhu Digital", desc: "Rentang -55°C s.d. +125°C via bus 1-Wire dengan akurasi ±0.5°C untuk suhu beku." },
+            { no: "04", name: "Sensor Arus ACS712", role: "Pengukur Arus Beban", desc: "Sensor efek Hall (varian 5A, 185 mV/A) memantau konsumsi arus sistem pendingin." },
+            { no: "05", name: "Reed Switch Magnetik", role: "Deteksi Pintu Kargo", desc: "Sakelar magnetik mendeteksi kondisi pintu boks tertutup atau terbuka." },
+            { no: "06", name: "Trimpot / Sensor RH", role: "Simulasi Analog / RH", desc: "Pembagi tegangan analog ADC 10-bit untuk simulasi atau pembacaan kelembapan relatif." },
+            { no: "07", name: "LCD 16×2 + Modul I²C", role: "Penampil Lokal", desc: "Layar 32 karakter dengan ekspander PCF8574 (SDA/SCL) menampilkan status langsung." },
+            { no: "08", name: "Modul MicroSD", role: "Data Logger Non-Volatil", desc: "Merekam riwayat telemetri secara berkala dalam format CSV melalui antarmuka SPI." },
+            { no: "09", name: "Bluetooth HC-05", role: "Telemetri Nirkabel", desc: "Mengirimkan aliran data serial UART (9600 baud) dari Master ke GUI komputer." },
+            { no: "10", name: "Buzzer Alarm", role: "Peringatan Audio", desc: "Transduser suara aktif yang berbunyi otomatis ketika suhu atau pintu mengalami anomali." },
+            { no: "11", name: "LED Indikator & Status", role: "Peringatan Visual", desc: "Indikator warna hijau (normal), kuning (peringatan), dan merah (kondisi bahaya)." },
+            { no: "12", name: "Fuse (Sekring)", role: "Proteksi Arus Lebih", desc: "Pengaman jalur catu daya utama terhadap risiko hubung singkat (short circuit)." },
+            { no: "13", name: "Adaptor & Port Type-C", role: "Catu Daya 5V DC", desc: "Konektor masukan daya utama 5V yang stabil untuk menyuplai modul Master & Slave." },
+            { no: "14", name: "USB Serial / USB TTL", role: "Antarmuka Serial", desc: "Jalur pemrograman dan pemantauan komunikasi serial langsung ke komputer." },
+            { no: "15", name: "Push Button", role: "Masukan Kendali Fisik", desc: "Tombol taktil dengan debouncing untuk mengganti halaman LCD dan membisukan buzzer." },
+            { no: "16", name: "Resistor (4k7, 330Ω, dll)", role: "Pengondisi Sinyal", desc: "Berfungsi sebagai pull-up bus 1-Wire DS18B20 dan pembatas arus pada rangkaian LED." }
+        ];
+
+        const compContainer = document.getElementById('tab-content-komponen');
+        componentsList.forEach(item => {
+            compContainer.innerHTML += `
+                <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-mono font-bold text-sky-400">#${item.no}</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">${item.role}</span>
+                        </div>
+                        <h3 class="text-sm font-bold text-white mb-1.5">${item.name}</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">${item.desc}</p>
+                    </div>
+                </div>
+            `;
+        });
+
+        // Tab Switcher Komponen vs Protokol
+        function switchSpecTab(tab) {
+            const btnKomp = document.getElementById('tab-btn-komponen');
+            const btnProt = document.getElementById('tab-btn-protokol');
+            const contentKomp = document.getElementById('tab-content-komponen');
+            const contentProt = document.getElementById('tab-content-protokol');
+
+            if (tab === 'komponen') {
+                btnKomp.className = "px-4 py-2 rounded-lg text-xs font-semibold bg-sky-400 text-slate-950 transition-all";
+                btnProt.className = "px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all";
+                contentKomp.classList.remove('hidden');
+                contentProt.classList.add('hidden');
+            } else {
+                btnProt.className = "px-4 py-2 rounded-lg text-xs font-semibold bg-sky-400 text-slate-950 transition-all";
+                btnKomp.className = "px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all";
+                contentProt.classList.remove('hidden');
+                contentKomp.classList.add('hidden');
+            }
+        }
+
+        // Interactive Architecture Node Inspector
+        const nodeDetails = {
+            slave1: {
+                badge: "DETAIL NODE: SLAVE 1 (ARDUINO NANO)",
+                title: "Akuisisi Suhu Evaporator & Arus Kompresor",
+                desc: "Membaca suhu ruang pendingin via sensor digital DS18B20 (pull-up 4,7kΩ pada pin D2) dan memantau konsumsi arus beban 12V menggunakan modul ACS712 varian 5A (sensitivitas 185 mV/A) yang terhubung ke pin ADC sebelum dikirim melalui UART TX (D1).",
+                packet: "S1,TEMP,-18.5,CURR,2.35,LOAD,21"
+            },
+            slave2: {
+                badge: "DETAIL NODE: SLAVE 2 (ARDUINO NANO)",
+                title: "Deteksi Pintu Kargo & Kelembapan (RH)",
+                desc: "Membaca status buka/tutup pintu boks menggunakan sensor magnetik Reed Switch (konfigurasi INPUT_PULLUP pada pin D3) serta nilai analog trimpot/sensor RH pada pin A0 untuk memastikan pintu tidak dibiarkan terbuka.",
+                packet: "S2,TEMP,-18.2,DOOR,CLOSED,RH,85"
+            },
+            master: {
+                badge: "DETAIL NODE: MASTER (ARDUINO MEGA 2560)",
+                title: "Koordinator Data, LCD 16×2, MicroSD & Alarm",
+                desc: "Menerima paket serial dari Slave 1 dan Slave 2 secara berkala, memvalidasi format data, menampilkan ringkasan ke LCD 16×2 (I²C), menyimpan riwayat ke MicroSD (SPI CSV), serta menyalakan Buzzer & LED jika suhu > -15°C atau pintu terbuka.",
+                packet: "MASTER_OK | LOG_SAVED | ALARM:OFF"
+            },
+            gui: {
+                badge: "DETAIL NODE: BLUETOOTH HC-05 & GUI",
+                title: "Pemantauan Visual Nirkabel (9600 Baud)",
+                desc: "Modul Bluetooth HC-05 meneruskan data tervalidasi dari Arduino Mega ke komputer melalui profil serial SPP (9600 bps) untuk ditampilkan dalam bentuk dashboard angka, grafik, dan indikator status.",
+                packet: "BT_SPP >> ID:SM-FR20048,T:-18.5,I:2.35,D:0,RH:85"
+            }
+        };
+
+        function selectNode(nodeKey) {
+            document.querySelectorAll('.node-card').forEach(card => {
+                card.classList.remove('border-2', 'border-sky-400', 'bg-sky-400/5');
+                card.classList.add('border', 'border-slate-700/80');
+            });
+            const activeCard = document.getElementById(`node-btn-${nodeKey}`);
+            activeCard.classList.remove('border', 'border-slate-700/80');
+            activeCard.classList.add('border-2', 'border-sky-400', 'bg-sky-400/5');
+
+            const data = nodeDetails[nodeKey];
+            document.getElementById('inspector-badge').textContent = data.badge;
+            document.getElementById('inspector-title').textContent = data.title;
+            document.getElementById('inspector-desc').textContent = data.desc;
+            document.getElementById('inspector-packet').textContent = data.packet;
+        }
+    </script>
+</body>
+</html>
