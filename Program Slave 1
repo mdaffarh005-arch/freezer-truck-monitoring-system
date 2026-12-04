@@ -1,0 +1,116 @@
+// =====================================================================
+// SLAVE 1 (Arduino Nano) - ARUS KOMPRESOR (ACS712) + SUHU EVAPORATOR
+// Mengirim ke Master Mega:  N1,arus,suhu,adc   tiap 500 ms
+//
+// PETA PIN (sesuai PCB Slave1.kicad_pcb)
+//   D2  = DQ  DS18B20      (J3 pin2, net /U1_DQ)
+//   A1  = SIG ACS712       (J1 pin2, net /CS_OUT)   <-- A1, BUKAN A0
+//   D8  = RX  SoftwareSerial (J2 pin2, net /D8_ARD5)
+//   D9  = TX  SoftwareSerial (J2 pin1, net /D9_ARD5)
+//   LED D1 di PCB hanya indikator power (R1 ke +5V) -> tidak dikontrol program
+//   Tidak ada buzzer di PCB Slave1 -> alarm sepenuhnya di Master
+// =====================================================================
+#include <OneWire.h>
+#include <DallasTemperature.h>
+#include <SoftwareSerial.h>
+#include <math.h>
+#include <stdio.h>
+
+// false = ACS712 (sesuai PCB) | true = simulasi potensiometer di A1
+#define MODE_POTENSIO true
+
+#define PIN_DS    2
+#define PIN_ARUS  A1
+#define PIN_RX    8
+#define PIN_TX    9
+
+const float ACS_MV_PER_A  = 185.0;   // ACS712 modul 5A
+const float ACS_OFFSET_V  = 2.5;     // tegangan output saat arus 0 A
+const float MAX_ARUS_POT  = 6.0;     // 0-5 V -> 0-6 A (mode potensio)
+const float BATAS_NOL_A   = 0.05;    // di bawah ini dianggap 0 A
+
+const unsigned long SEND_MS = 500;
+const unsigned long TEMP_MS = 1000;
+
+SoftwareSerial mega(PIN_RX, PIN_TX);
+OneWire oneWire(PIN_DS);
+DallasTemperature ds(&oneWire);
+
+float tempC = -127.0;
+float current = 0.0;
+int adcRaw = 0;
+byte gagalDS = 0;
+
+unsigned long lastSend = 0;
+unsigned long lastTemp = 0;
+
+float bacaArus() {
+  long sum = 0;
+  for (int i = 0; i < 50; i++) sum += analogRead(PIN_ARUS);
+
+  float adcRata = sum / 50.0;
+  adcRaw = (int)((sum + 25) / 50);
+
+#if MODE_POTENSIO
+  return (adcRata / 1023.0) * MAX_ARUS_POT;
+#else
+  float volt = adcRata * 5.0 / 1023.0;
+  float amp = fabs((volt - ACS_OFFSET_V) * 1000.0 / ACS_MV_PER_A);
+  return (amp < BATAS_NOL_A) ? 0.0 : amp;
+#endif
+}
+
+void bacaSuhu() {
+  float v = ds.getTempCByIndex(0);
+  ds.requestTemperatures();
+
+  // toleransi 2x gagal baca berturut-turut (SoftwareSerial bisa mengganggu timing 1-Wire)
+  if (v == DEVICE_DISCONNECTED_C || v < -55.0 || v > 125.0) {
+    if (++gagalDS >= 3) {
+      gagalDS = 3;
+      tempC = -127.0;
+    }
+  } else {
+    gagalDS = 0;
+    tempC = v;
+  }
+}
+
+void setup() {
+  Serial.begin(9600);      // USB debug (D0/D1 tidak dipakai di PCB)
+  mega.begin(9600);
+
+  ds.begin();
+  ds.setWaitForConversion(false);
+  ds.requestTemperatures();
+
+  Serial.println(F("SLAVE 1 AKTIF"));
+#if MODE_POTENSIO
+  Serial.println(F("MODE: POTENSIOMETER"));
+#else
+  Serial.println(F("MODE: ACS712"));
+#endif
+}
+
+void loop() {
+  unsigned long now = millis();
+
+  if (now - lastTemp >= TEMP_MS) {
+    lastTemp = now;
+    bacaSuhu();
+  }
+
+  if (now - lastSend >= SEND_MS) {
+    lastSend = now;
+    current = bacaArus();
+
+    // AVR tidak mendukung %f pada printf -> pakai dtostrf
+    char sA[12], sT[12], paket[40];
+    dtostrf(current, 1, 2, sA);
+    dtostrf(tempC, 1, 1, sT);
+    snprintf(paket, sizeof(paket), "N1,%s,%s,%d", sA, sT, adcRaw);
+
+    mega.println(paket);
+    Serial.println(paket);
+  }
+}
