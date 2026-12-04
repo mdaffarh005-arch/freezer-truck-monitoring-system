@@ -1,0 +1,106 @@
+// =====================================================================
+// SLAVE 2 (Arduino Nano) - SUHU PINTU + KELEMBAPAN + STATUS PINTU
+// Mengirim ke Master Mega:  N2,rh,suhu,pintu   tiap 500 ms
+//   pintu: 1 = terbuka, 0 = tertutup
+//
+// PETA PIN (sesuai PCB Slave2.kicad_pcb)
+//   D2  = DQ  DS18B20        (J2 pin2, net /U2_DQ)
+//   D3  = SIG reed switch    (J3 pin2, net /REED_SW)
+//   A0  = wiper RV2 (RH)     (net /RV2_OUT)  0-5 V -> 0-100 %
+//   D8  = RX SoftwareSerial  (J4 pin2, net /D8_ARD2)
+//   D9  = TX SoftwareSerial  (J4 pin1, net /D9_ARD2)
+//
+// Reed: modul reed (LM393) -> D0 LOW saat magnet dekat (pintu tertutup),
+//       HIGH saat magnet menjauh (pintu terbuka). Jika di alat Anda
+//       terbalik, ubah PINTU_TERBUKA_HIGH menjadi false.
+// =====================================================================
+#include <OneWire.h>
+#include <DallasTemperature.h>
+#include <SoftwareSerial.h>
+#include <stdio.h>
+
+#define PIN_DS     2
+#define PIN_PINTU  3
+#define PIN_RH     A0
+#define PIN_RX     8
+#define PIN_TX     9
+
+const bool PINTU_TERBUKA_HIGH = true;
+
+const unsigned long SEND_MS = 500;
+const unsigned long TEMP_MS = 1000;
+
+SoftwareSerial mega(PIN_RX, PIN_TX);
+OneWire oneWire(PIN_DS);
+DallasTemperature ds(&oneWire);
+
+float tempC = -127.0;
+float rh = 0.0;
+int pintu = 0;
+byte gagalDS = 0;
+
+unsigned long lastSend = 0;
+unsigned long lastTemp = 0;
+
+float bacaRH() {
+  long sum = 0;
+  for (int i = 0; i < 20; i++) sum += analogRead(PIN_RH);
+  float r = (sum / 20.0) / 1023.0 * 100.0;
+  return constrain(r, 0.0, 100.0);
+}
+
+int bacaPintu() {
+  bool high = digitalRead(PIN_PINTU) == HIGH;
+  return (high == PINTU_TERBUKA_HIGH) ? 1 : 0;
+}
+
+void bacaSuhu() {
+  float v = ds.getTempCByIndex(0);
+  ds.requestTemperatures();
+
+  if (v == DEVICE_DISCONNECTED_C || v < -55.0 || v > 125.0) {
+    if (++gagalDS >= 3) {
+      gagalDS = 3;
+      tempC = -127.0;
+    }
+  } else {
+    gagalDS = 0;
+    tempC = v;
+  }
+}
+
+void setup() {
+  Serial.begin(9600);
+  mega.begin(9600);
+
+  pinMode(PIN_PINTU, INPUT_PULLUP);
+
+  ds.begin();
+  ds.setWaitForConversion(false);
+  ds.requestTemperatures();
+
+  Serial.println(F("SLAVE 2 AKTIF"));
+}
+
+void loop() {
+  unsigned long now = millis();
+
+  if (now - lastTemp >= TEMP_MS) {
+    lastTemp = now;
+    bacaSuhu();
+  }
+
+  if (now - lastSend >= SEND_MS) {
+    lastSend = now;
+    rh = bacaRH();
+    pintu = bacaPintu();
+
+    char sR[12], sT[12], paket[40];
+    dtostrf(rh, 1, 1, sR);
+    dtostrf(tempC, 1, 1, sT);
+    snprintf(paket, sizeof(paket), "N2,%s,%s,%d", sR, sT, pintu);
+
+    mega.println(paket);
+    Serial.println(paket);
+  }
+}
