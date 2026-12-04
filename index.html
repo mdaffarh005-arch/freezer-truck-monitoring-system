@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Freezer Truck Monitoring System | PENS Cold-Chain IoT</title>
+    <title>Freezer Truck Monitoring System | Mega-Mon & PENS Cold-Chain IoT</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
@@ -20,15 +20,6 @@
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                         mono: ['"JetBrains Mono"', 'monospace'],
-                    },
-                    colors: {
-                        cold: {
-                            950: '#060A14',
-                            900: '#0B1120',
-                            800: '#131C31',
-                            700: '#1E293B',
-                            cyan: '#38BDF8',
-                        }
                     },
                     animation: {
                         'float': 'floatSlow 5s ease-in-out infinite',
@@ -74,42 +65,6 @@
         .glass-card:hover {
             border-color: rgba(56, 189, 248, 0.38);
         }
-        .lcd-screen {
-            background: linear-gradient(145deg, #1d4ed8, #1e40af);
-            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65), 0 0 15px rgba(37, 99, 235, 0.3);
-            border: 4px solid #0f172a;
-        }
-        .lcd-text {
-            font-family: 'JetBrains Mono', monospace;
-            letter-spacing: 0.12em;
-            text-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
-        }
-        input[type=range] {
-            -webkit-appearance: none;
-            background: transparent;
-        }
-        input[type=range]::-webkit-slider-runnable-track {
-            width: 100%;
-            height: 8px;
-            cursor: pointer;
-            background: #1E293B;
-            border-radius: 999px;
-            border: 1px solid rgba(56, 189, 248, 0.22);
-        }
-        input[type=range]::-webkit-slider-thumb {
-            height: 20px;
-            width: 20px;
-            border-radius: 50%;
-            background: #38BDF8;
-            cursor: pointer;
-            -webkit-appearance: none;
-            margin-top: -7px;
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
-            transition: transform 0.15s ease;
-        }
-        input[type=range]::-webkit-slider-thumb:hover {
-            transform: scale(1.15);
-        }
         .team-card {
             opacity: 0;
             animation: fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -128,6 +83,67 @@
         .page-transition {
             transition: opacity 0.4s ease, transform 0.4s ease;
         }
+
+        /* Tema Mega-Mon App (Dark & Light) */
+        .megamon-shell {
+            --mm-bg: #080d17;
+            --mm-sidebar: #0b111e;
+            --mm-card: #0f1726;
+            --mm-card-2: #131d30;
+            --mm-border: rgba(148, 163, 184, 0.16);
+            --mm-text: #f1f5f9;
+            --mm-muted: #94a3b8;
+            --mm-input: #090e19;
+            background-color: var(--mm-bg);
+            color: var(--mm-text);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+        }
+        .megamon-shell.mm-light {
+            --mm-bg: #f1f5f9;
+            --mm-sidebar: #ffffff;
+            --mm-card: #ffffff;
+            --mm-card-2: #f8fafc;
+            --mm-border: rgba(15, 23, 42, 0.12);
+            --mm-text: #0f172a;
+            --mm-muted: #475569;
+            --mm-input: #f8fafc;
+        }
+        .mm-sidebar {
+            background-color: var(--mm-sidebar);
+            border-color: var(--mm-border);
+        }
+        .mm-card {
+            background-color: var(--mm-card);
+            border: 1px solid var(--mm-border);
+        }
+        .mm-card-soft {
+            background-color: var(--mm-card-2);
+            border: 1px solid var(--mm-border);
+        }
+        .mm-input {
+            background-color: var(--mm-input);
+            border: 1px solid var(--mm-border);
+            color: var(--mm-text);
+        }
+        .mm-muted {
+            color: var(--mm-muted);
+        }
+        .mm-nav-btn {
+            color: var(--mm-muted);
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+        .mm-nav-btn:hover {
+            color: var(--mm-text);
+            background: rgba(56, 189, 248, 0.08);
+        }
+        .mm-nav-btn.active {
+            color: var(--mm-text);
+            background: rgba(56, 189, 248, 0.12);
+            border-color: rgba(148, 163, 184, 0.35);
+            font-weight: 600;
+        }
+
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -191,7 +207,7 @@
                 </h1>
 
                 <p class="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto">
-                    Sistem pemantauan kargo rantai dingin (<em>cold chain</em>) pada suhu kritis <strong>-18°C</strong> secara <em>real-time</em> berbasis arsitektur multiprosesor <strong>Master–Slave (Arduino Mega 2560 & 2× Arduino Nano)</strong>, lengkap dengan GUI simulasi web, simulasi 3D hardware, pencatatan MicroSD (CSV), alarm dini, serta kontrol langsung ke perangkat keras via Web Serial & Web Bluetooth.
+                    Sistem pemantauan kondisi kargo rantai dingin (<em>cold chain</em>) pada suhu kritis <strong>-18°C</strong> secara <em>real-time</em> berbasis arsitektur multiprosesor <strong>Master–Slave (Arduino Mega 2560 & 2× Arduino Nano)</strong>, dilengkapi konsol GUI <strong>Mega-Mon</strong> langsung di browser, simulasi 3D hardware, pencatatan MicroSD (CSV), serta kontrol perangkat keras dua arah.
                 </p>
 
                 <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-2 text-xs font-mono text-slate-400">
@@ -265,7 +281,7 @@
                         <div class="mt-3 pt-3 border-t border-slate-800/90 w-full">
                             <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Job Desk</span>
                             <p class="text-xs text-slate-200 font-medium leading-relaxed">
-                                Pengembangan Simulasi 3D Hardware, Antarmuka GUI & Web Portal
+                                Pengembangan Simulasi 3D Hardware, Antarmuka GUI Mega-Mon & Web
                             </p>
                         </div>
                     </div>
@@ -307,12 +323,12 @@
     </section>
 
     <!-- ========================================================================= -->
-    <!-- HALAMAN 2: HALAMAN UTAMA (GUI SIMULASI, 3D LINK, HARDWARE BRIDGE & PCB)  -->
+    <!-- HALAMAN 2: HALAMAN UTAMA (MEGA-MON GUI, SIMULASI 3D, PCB & SPESIFIKASI)    -->
     <!-- ========================================================================= -->
     <div id="main-page" class="hidden opacity-0 page-transition">
 
         <!-- ==================== NAVBAR ==================== -->
-        <header class="fixed top-0 inset-x-0 z-50 glass-card border-b border-sky-400/15">
+        <header class="fixed top-0 inset-x-0 z-40 glass-card border-b border-sky-400/15">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-16">
                     <a href="#top-main" class="flex items-center gap-3 group">
@@ -325,15 +341,14 @@
                         </div>
                     </a>
 
-                    <!-- Desktop Menu -->
                     <nav class="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-300">
-                        <button onclick="backToWelcome()" class="hover:text-sky-400 transition-colors flex items-center gap-1.5 text-slate-400">
+                        <button onclick="backToWelcome()" class="hover:text-sky-400 transition-colors flex items-center gap-1.5 text-slate-400 cursor-pointer">
                             <i data-lucide="users" class="w-4 h-4"></i>
                             Profil Tim
                         </button>
                         <a href="#ringkasan" class="hover:text-sky-400 transition-colors">Ringkasan</a>
                         <a href="#arsitektur" class="hover:text-sky-400 transition-colors">Arsitektur</a>
-                        <a href="#simulasi-gui" class="hover:text-sky-400 transition-colors">GUI & Hardware</a>
+                        <a href="#megamon-console" class="hover:text-sky-400 transition-colors font-semibold text-sky-300">Mega-Mon GUI</a>
                         <a href="#dokumentasi-pcb" class="hover:text-sky-400 transition-colors">PCB & Hasil</a>
                         <a href="#komponen" class="hover:text-sky-400 transition-colors">Komponen</a>
                         <a href="FreezerTruck_V8_Hardware3D.html" class="hover:text-sky-300 transition-colors flex items-center gap-1.5 text-sky-400 font-semibold">
@@ -342,9 +357,8 @@
                         </a>
                     </nav>
 
-                    <!-- CTA & GitHub & Mobile Toggle -->
                     <div class="flex items-center gap-2">
-                        <a href="https://github.com/mdaffarh005-arch/freezer-truck-monitoring-system" target="_blank" rel="noopener noreferrer" title="Buka Repository GitHub" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl glass-card text-xs font-mono text-slate-300 hover:text-white transition-all">
+                        <a href="https://github.com/mdaffarh005-arch/freezer-truck-monitoring-system" target="_blank" rel="noopener noreferrer" title="Repository GitHub" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl glass-card text-xs font-mono text-slate-300 hover:text-white transition-all">
                             <i data-lucide="github" class="w-4 h-4 text-sky-400"></i>
                             <span class="hidden sm:inline">GitHub</span>
                         </a>
@@ -359,12 +373,11 @@
                 </div>
             </div>
 
-            <!-- Mobile Menu -->
             <div id="mobile-menu" class="hidden xl:hidden bg-slate-900/95 border-b border-sky-400/20 px-4 pt-2 pb-4 space-y-1.5">
                 <button onclick="backToWelcome()" class="w-full text-left block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-sky-400">← Kembali ke Profil Tim</button>
                 <a href="#ringkasan" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-sky-400">Ringkasan Sistem</a>
                 <a href="#arsitektur" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-sky-400">Arsitektur Master–Slave</a>
-                <a href="#simulasi-gui" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-sky-400">GUI Simulasi & Koneksi Hardware</a>
+                <a href="#megamon-console" class="block px-3 py-2 rounded-lg text-sm font-semibold text-sky-300 hover:bg-slate-800">Mega-Mon Live GUI & Hardware</a>
                 <a href="#dokumentasi-pcb" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-sky-400">Dokumentasi & Layout PCB</a>
                 <a href="#komponen" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-sky-400">16 Komponen & 5 Protokol</a>
                 <a href="FreezerTruck_V8_Hardware3D.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-sky-400 bg-sky-400/10">Buka Simulasi 3D Hardware</a>
@@ -373,7 +386,7 @@
         </header>
 
         <!-- ==================== HERO HALAMAN 2 ==================== -->
-        <section id="top-main" class="relative pt-28 pb-14 sm:pt-36 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <section id="top-main" class="relative pt-28 pb-14 sm:pt-36 sm:pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
             <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[520px] h-[300px] bg-sky-500/15 blur-[120px] rounded-full pointer-events-none"></div>
 
             <div class="max-w-7xl mx-auto relative z-10">
@@ -391,18 +404,17 @@
                     </h2>
 
                     <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl mx-auto">
-                        Pusat kendali & informasi sistem pemantauan rantai dingin. Tersedia <strong>GUI Simulasi langsung di web</strong>, akses ke <strong>Simulasi 3D Hardware</strong>, <strong>kontrol langsung ke perangkat keras</strong>, serta galeri <strong>Layout PCB & Hasil Alat</strong>.
+                        Pantau dan kendalikan sistem langsung melalui konsol <strong>Mega-Mon GUI</strong> (Mode Demo maupun koneksi langsung ke <strong>Arduino Mega / HC-05</strong>), buka <strong>Simulasi 3D Hardware</strong>, atau telusuri dokumentasi <strong>PCB & Rangkaian</strong>.
                     </p>
 
-                    <!-- Dua Jalur Simulasi + GitHub -->
                     <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5">
-                        <a href="#simulasi-gui" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-sky-400 text-slate-950 font-bold text-sm hover:bg-sky-300 transition-all shadow-xl shadow-sky-400/20">
+                        <a href="#megamon-console" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-sky-400 text-slate-950 font-bold text-sm hover:bg-sky-300 transition-all shadow-xl shadow-sky-400/20">
                             <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-                            GUI Simulasi & Kontrol Hardware
+                            Buka Mega-Mon Live GUI
                         </a>
                         <a href="FreezerTruck_V8_Hardware3D.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 font-bold text-sm hover:bg-cyan-500/25 transition-all">
                             <i data-lucide="box" class="w-5 h-5 text-cyan-300"></i>
-                            Buka Simulasi 3D (V8)
+                            Simulasi 3D Hardware (V8)
                         </a>
                         <a href="https://github.com/mdaffarh005-arch/freezer-truck-monitoring-system" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl glass-card text-white font-semibold text-sm hover:bg-slate-800/80 transition-all">
                             <i data-lucide="github" class="w-5 h-5 text-sky-400"></i>
@@ -411,12 +423,11 @@
                     </div>
                 </div>
 
-                <!-- 4 Highlight -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-12 max-w-5xl mx-auto">
                     <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
                         <div class="text-xs font-mono text-slate-400 mb-1">ACUAN SUHU BEKU</div>
                         <div class="text-2xl sm:text-3xl font-extrabold font-mono text-sky-400">-18.0°C</div>
-                        <div class="text-xs text-slate-400 mt-1">Sensor Digital DS18B20</div>
+                        <div class="text-xs text-slate-400 mt-1">2× DS18B20 (Evap & Pintu)</div>
                     </div>
                     <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
                         <div class="text-xs font-mono text-slate-400 mb-1">ARSITEKTUR NODE</div>
@@ -425,23 +436,598 @@
                     </div>
                     <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
                         <div class="text-xs font-mono text-slate-400 mb-1">DATA LOGGER</div>
-                        <div class="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-400">CSV / SPI</div>
-                        <div class="text-xs text-slate-400 mt-1">Penyimpanan Lokal MicroSD</div>
+                        <div class="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-400">DATA.CSV</div>
+                        <div class="text-xs text-slate-400 mt-1">MicroSD SPI & Export Web</div>
                     </div>
                     <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
-                        <div class="text-xs font-mono text-slate-400 mb-1">KONEKSI WEB & BT</div>
-                        <div class="text-2xl sm:text-3xl font-extrabold font-mono text-amber-400">Serial / BLE</div>
-                        <div class="text-xs text-slate-400 mt-1">HC-05 (9600 bps) & USB</div>
+                        <div class="text-xs font-mono text-slate-400 mb-1">PROTOKOL SERIAL</div>
+                        <div class="text-2xl sm:text-3xl font-extrabold font-mono text-amber-400">9 Kolom</div>
+                        <div class="text-xs text-slate-400 mt-1">USB / HC-05 • 9600 baud</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 01. RINGKASAN ==================== -->
-        <section id="ringkasan" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
+        <!-- ==================== 01. MEGA-MON LIVE GUI & HARDWARE CONSOLE ==================== -->
+        <section id="megamon-console" class="py-12 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
+            <div class="max-w-[1380px] mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">01 // Konsol Pemantauan & Kendali Langsung</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Mega-Mon — Freezer Cargo Monitor</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                        <span class="text-slate-400">Uji Cepat Demo:</span>
+                        <button onclick="mmSetDemoScenario('normal')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 cursor-pointer">Aman (-18,5°C)</button>
+                        <button onclick="mmSetDemoScenario('door')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 cursor-pointer">Pintu Terbuka</button>
+                        <button onclick="mmSetDemoScenario('danger')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 hover:bg-rose-500/25 cursor-pointer">Suhu Bahaya</button>
+                    </div>
+                </div>
+
+                <!-- ==================== MEGA-MON DESKTOP-STYLE WEB CONSOLE ==================== -->
+                <div id="megamon-app" class="megamon-shell rounded-2xl overflow-hidden shadow-2xl flex flex-col lg:flex-row min-h-[720px]">
+
+                    <!-- SIDEBAR KIRI MEGA-MON -->
+                    <aside class="mm-sidebar w-full lg:w-64 border-b lg:border-b-0 lg:border-r p-4 flex flex-col justify-between shrink-0">
+                        <div>
+                            <!-- Logo Mega-Mon -->
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-sky-400 text-slate-950 flex items-center justify-center shadow-md shrink-0">
+                                    <i data-lucide="snowflake" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="font-extrabold text-base leading-tight">Mega-Mon</div>
+                                    <div class="text-[11px] mm-muted">Freezer Cargo Monitor</div>
+                                </div>
+                            </div>
+
+                            <!-- Kotak STATUS MEGA -->
+                            <div id="mm-sidebar-status-box" class="mm-card rounded-xl p-3.5 mb-5">
+                                <div class="text-[10px] font-mono uppercase tracking-wider mm-muted mb-1">STATUS MEGA</div>
+                                <div class="flex items-center gap-2 font-bold text-sm" id="mm-sidebar-status-title">
+                                    <span id="mm-sidebar-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                    <span id="mm-sidebar-status-word" class="text-emerald-400">AMAN</span>
+                                </div>
+                                <p id="mm-sidebar-status-desc" class="text-[11px] mm-muted mt-1.5 leading-relaxed">
+                                    Semua status yang dilaporkan Mega dalam kondisi aman.
+                                </p>
+                            </div>
+
+                            <!-- 6 Menu Sidebar -->
+                            <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5 text-sm">
+                                <button onclick="mmSwitchTab('dashboard')" id="mm-nav-dashboard" class="mm-nav-btn active flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left cursor-pointer">
+                                    <i data-lucide="layout-grid" class="w-4 h-4 text-sky-400"></i>
+                                    <span>Dashboard</span>
+                                </button>
+                                <button onclick="mmSwitchTab('grafik')" id="mm-nav-grafik" class="mm-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left cursor-pointer">
+                                    <i data-lucide="activity" class="w-4 h-4"></i>
+                                    <span>Grafik</span>
+                                </button>
+                                <button onclick="mmSwitchTab('kontrol')" id="mm-nav-kontrol" class="mm-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left cursor-pointer">
+                                    <i data-lucide="settings" class="w-4 h-4"></i>
+                                    <span>Kontrol</span>
+                                </button>
+                                <button onclick="mmSwitchTab('riwayat')" id="mm-nav-riwayat" class="mm-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left cursor-pointer">
+                                    <i data-lucide="list" class="w-4 h-4"></i>
+                                    <span>Riwayat</span>
+                                </button>
+                                <button onclick="mmSwitchTab('terminal')" id="mm-nav-terminal" class="mm-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left cursor-pointer">
+                                    <i data-lucide="terminal" class="w-4 h-4"></i>
+                                    <span>Terminal</span>
+                                </button>
+                                <button onclick="mmSwitchTab('pengaturan')" id="mm-nav-pengaturan" class="mm-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left cursor-pointer">
+                                    <i data-lucide="sliders" class="w-4 h-4"></i>
+                                    <span>Pengaturan</span>
+                                </button>
+                            </nav>
+                        </div>
+
+                        <!-- Footer Sidebar Mega-Mon -->
+                        <div class="pt-4 mt-4 border-t border-slate-800/70 space-y-2">
+                            <a href="FreezerTruck_V8_Hardware3D.html" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-sky-400/15 border border-sky-400/35 text-xs font-semibold text-sky-400 hover:bg-sky-400 hover:text-slate-950 transition-all">
+                                <i data-lucide="box" class="w-3.5 h-3.5"></i>
+                                <span>Buka Visual 3D V8</span>
+                            </a>
+                            <div class="text-[11px] font-mono pt-1">
+                                <div id="mm-sidebar-limit-info" class="text-sky-400">Batas suhu: -15 °C</div>
+                                <div class="mm-muted text-[10px] mt-0.5">Serial 9 kolom • 9600 baud</div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- AREA KANAN MEGA-MON (TOPBAR + KONTEN TAB) -->
+                    <div class="flex-1 flex flex-col min-w-0">
+
+                        <!-- TOPBAR KONEKSI PORT & TEMA -->
+                        <div class="mm-sidebar border-b px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-[11px] font-mono mm-muted">PORT</span>
+                                <select id="mm-port-mode" onchange="mmOnPortModeChange()" class="mm-input rounded-lg px-2.5 py-1.5 text-xs font-mono focus:outline-none">
+                                    <option value="SIM">SIM</option>
+                                    <option value="SERIAL">USB / HC-05 (Web Serial)</option>
+                                </select>
+                                <select id="mm-port-detail" class="mm-input rounded-lg px-2.5 py-1.5 text-xs font-mono focus:outline-none">
+                                    <option value="simulasi">(simulasi)</option>
+                                    <option value="serial-port">Pilih COM / Bluetooth Serial...</option>
+                                </select>
+                                <button onclick="mmRefreshPorts()" title="Segarkan port" class="mm-input p-1.5 rounded-lg hover:border-sky-400 cursor-pointer">
+                                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <select id="mm-baud-select" class="mm-input rounded-lg px-2.5 py-1.5 text-xs font-mono focus:outline-none">
+                                    <option value="9600" selected>9600 baud</option>
+                                    <option value="115200">115200 baud</option>
+                                </select>
+                                <button id="mm-btn-connect" onclick="mmToggleConnect()" class="px-3.5 py-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs transition-all cursor-pointer">
+                                    Hubungkan
+                                </button>
+                                <div class="flex items-center gap-1.5 text-xs font-mono ml-1">
+                                    <span id="mm-conn-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                    <span id="mm-conn-text" class="mm-muted">DEMO — data dari Mega SIMULASI</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <span id="mm-topbar-clock" class="text-[11px] font-mono mm-muted hidden sm:inline">--/--/----, --.--.--</span>
+                                <button onclick="mmOpenGuideModal()" class="mm-card-soft px-3 py-1.5 rounded-lg text-xs font-medium hover:border-sky-400 transition-all cursor-pointer">
+                                    Panduan
+                                </button>
+                                <button id="mm-theme-btn" onclick="mmToggleTheme()" class="mm-card-soft px-3 py-1.5 rounded-lg text-xs font-medium hover:border-sky-400 transition-all cursor-pointer">
+                                    ☀ Tema terang
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- KONTEN DINAMIS 6 TAB MEGA-MON -->
+                        <div class="p-4 sm:p-6 flex-1 overflow-y-auto space-y-5">
+
+                            <!-- ==================== TAB 1: DASHBOARD ==================== -->
+                            <div id="mm-tab-dashboard" class="space-y-4">
+                                <!-- Banner Mode DEMO / Hardware -->
+                                <div id="mm-mode-banner" class="mm-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div>
+                                        <div id="mm-mode-title" class="font-bold text-sm">Mode DEMO — bukan hardware</div>
+                                        <p id="mm-mode-desc" class="text-xs mm-muted mt-0.5">
+                                            Semua angka berasal dari Mega simulasi (port firmware). Untuk data nyata: USB pilih COM Arduino Mega; HC-05 pilih COM Bluetooth Outgoing. 9600 baud.
+                                        </p>
+                                    </div>
+                                    <button id="mm-banner-hw-btn" onclick="mmConnectRealHardware()" class="px-4 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs shrink-0 transition-all cursor-pointer">
+                                        Hubungkan ke hardware
+                                    </button>
+                                </div>
+
+                                <!-- Banner STATUS KESELURUHAN -->
+                                <div id="mm-overall-banner" class="mm-card rounded-xl p-4 sm:p-5 border-emerald-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div>
+                                        <div class="text-[10px] font-mono uppercase tracking-wider mm-muted">STATUS KESELURUHAN — DILAPORKAN MEGA</div>
+                                        <div id="mm-overall-title" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-0.5">AMAN</div>
+                                        <p id="mm-overall-desc" class="text-xs mm-muted mt-1">Semua status yang dilaporkan Mega dalam kondisi aman.</p>
+                                    </div>
+                                    <div class="flex sm:flex-col items-end gap-2 font-mono text-xs">
+                                        <span id="mm-pill-buzzer" class="mm-card-soft px-3 py-1 rounded-full">Buzzer senyap</span>
+                                        <span id="mm-pill-fwcode" class="mm-card-soft px-3 py-1 rounded-full mm-muted">Kode firmware 0</span>
+                                    </div>
+                                </div>
+
+                                <!-- Grid 6 Kartu Telemetri (Persis seperti foto Dashboard Mega-Mon) -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                                    <!-- 1. Suhu evaporator -->
+                                    <div class="mm-card rounded-xl p-4 relative overflow-hidden">
+                                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-rose-400 to-orange-400"></div>
+                                        <div class="flex items-center justify-between mb-3">
+                                            <div class="flex items-center gap-2 text-xs font-medium mm-muted">
+                                                <span class="w-6 h-6 rounded-md bg-rose-500/20 text-rose-400 flex items-center justify-center">
+                                                    <i data-lucide="thermometer" class="w-3.5 h-3.5"></i>
+                                                </span>
+                                                <span>Suhu evaporator</span>
+                                            </div>
+                                            <span id="mm-dot-evap" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                        </div>
+                                        <div class="flex items-baseline gap-1.5 mb-3">
+                                            <span id="mm-val-evap" class="text-3xl font-extrabold font-mono">-18,5</span>
+                                            <span class="text-xs mm-muted font-mono">°C</span>
+                                        </div>
+                                        <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden mb-3">
+                                            <div id="mm-bar-evap" class="h-full bg-emerald-400 transition-all duration-300" style="width: 24%;"></div>
+                                        </div>
+                                        <span id="mm-badge-evap" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                            ● NORMAL
+                                        </span>
+                                    </div>
+
+                                    <!-- 2. Suhu pintu -->
+                                    <div class="mm-card rounded-xl p-4 relative overflow-hidden">
+                                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-sky-400 to-blue-500"></div>
+                                        <div class="flex items-center justify-between mb-3">
+                                            <div class="flex items-center gap-2 text-xs font-medium mm-muted">
+                                                <span class="w-6 h-6 rounded-md bg-sky-500/20 text-sky-400 flex items-center justify-center">
+                                                    <i data-lucide="thermometer-snowflake" class="w-3.5 h-3.5"></i>
+                                                </span>
+                                                <span>Suhu pintu</span>
+                                            </div>
+                                            <span id="mm-dot-door-temp" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                        </div>
+                                        <div class="flex items-baseline gap-1.5 mb-3">
+                                            <span id="mm-val-door-temp" class="text-3xl font-extrabold font-mono">-17,0</span>
+                                            <span class="text-xs mm-muted font-mono">°C</span>
+                                        </div>
+                                        <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden mb-3">
+                                            <div id="mm-bar-door-temp" class="h-full bg-emerald-400 transition-all duration-300" style="width: 28%;"></div>
+                                        </div>
+                                        <span id="mm-badge-door-temp" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                            ● NORMAL
+                                        </span>
+                                    </div>
+
+                                    <!-- 3. Arus kompresor -->
+                                    <div class="mm-card rounded-xl p-4 relative overflow-hidden">
+                                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-400 to-yellow-300"></div>
+                                        <div class="flex items-center justify-between mb-3">
+                                            <div class="flex items-center gap-2 text-xs font-medium mm-muted">
+                                                <span class="w-6 h-6 rounded-md bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                                                    <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                                                </span>
+                                                <span>Arus kompresor</span>
+                                            </div>
+                                            <span id="mm-dot-curr" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                        </div>
+                                        <div class="flex items-baseline gap-1.5 mb-3">
+                                            <span id="mm-val-curr" class="text-3xl font-extrabold font-mono">2,35</span>
+                                            <span class="text-xs mm-muted font-mono">A</span>
+                                        </div>
+                                        <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden mb-3">
+                                            <div id="mm-bar-curr" class="h-full bg-emerald-400 transition-all duration-300" style="width: 52%;"></div>
+                                        </div>
+                                        <span id="mm-badge-curr" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                            ● NORMAL
+                                        </span>
+                                    </div>
+
+                                    <!-- 4. Kelembapan RH -->
+                                    <div class="mm-card rounded-xl p-4 relative overflow-hidden">
+                                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 to-teal-400"></div>
+                                        <div class="flex items-center justify-between mb-3">
+                                            <div class="flex items-center gap-2 text-xs font-medium mm-muted">
+                                                <span class="w-6 h-6 rounded-md bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
+                                                    <i data-lucide="droplet" class="w-3.5 h-3.5"></i>
+                                                </span>
+                                                <span>Kelembapan RH</span>
+                                            </div>
+                                            <span id="mm-dot-rh" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                        </div>
+                                        <div class="flex items-baseline gap-1.5 mb-3">
+                                            <span id="mm-val-rh" class="text-3xl font-extrabold font-mono">90,0</span>
+                                            <span class="text-xs mm-muted font-mono">%</span>
+                                        </div>
+                                        <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden mb-3">
+                                            <div id="mm-bar-rh" class="h-full bg-emerald-400 transition-all duration-300" style="width: 90%;"></div>
+                                        </div>
+                                        <span id="mm-badge-rh" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                            ● NORMAL
+                                        </span>
+                                    </div>
+
+                                    <!-- 5. Pintu kargo -->
+                                    <div class="mm-card rounded-xl p-4 relative overflow-hidden">
+                                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-indigo-400 to-purple-400"></div>
+                                        <div class="flex items-center justify-between mb-3">
+                                            <div class="flex items-center gap-2 text-xs font-medium mm-muted">
+                                                <span class="w-6 h-6 rounded-md bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                                                    <i data-lucide="door-closed" class="w-3.5 h-3.5"></i>
+                                                </span>
+                                                <span>Pintu kargo</span>
+                                            </div>
+                                            <span id="mm-dot-door" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                        </div>
+                                        <div class="flex items-baseline gap-1.5 mb-4">
+                                            <span id="mm-val-door" class="text-2xl sm:text-3xl font-extrabold">Tertutup</span>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <span id="mm-badge-door" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                                ● NORMAL
+                                            </span>
+                                            <button onclick="mmToggleDemoDoor()" class="text-[11px] font-mono text-sky-400 hover:underline cursor-pointer">
+                                                Ubah pintu
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- 6. TELEMETRI -->
+                                    <div class="mm-card rounded-xl p-4 relative overflow-hidden flex flex-col justify-between">
+                                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-sky-400 to-cyan-300"></div>
+                                        <div>
+                                            <div class="text-[10px] font-mono uppercase tracking-wider mm-muted mb-3">TELEMETRI</div>
+                                            <div class="space-y-1.5 text-xs font-mono">
+                                                <div class="flex justify-between">
+                                                    <span class="mm-muted">Paket diterima</span>
+                                                    <span id="mm-pkt-ok" class="font-bold">0</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="mm-muted">Paket ditolak</span>
+                                                    <span id="mm-pkt-err" class="font-bold">0</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="mm-muted">Port</span>
+                                                    <span id="mm-pkt-port" class="font-bold">SIM</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="text-[10px] font-mono mm-muted pt-3 mt-2 border-t border-slate-800/60">
+                                            Format: DATA, 9 kolom, tanpa CRC.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Event Terbaru -->
+                                <div class="mm-card rounded-xl p-4">
+                                    <div class="font-bold text-sm mb-3">Event terbaru</div>
+                                    <div id="mm-dashboard-events" class="font-mono text-xs space-y-1.5 max-h-48 overflow-y-auto"></div>
+                                </div>
+                            </div>
+
+                            <!-- ==================== TAB 2: GRAFIK ==================== -->
+                            <div id="mm-tab-grafik" class="hidden space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h3 class="text-xl font-bold">Grafik Telemetri Real-Time</h3>
+                                        <p class="text-xs mm-muted">Tren suhu evaporator, suhu pintu, arus kompresor, dan kelembapan RH secara kontinu.</p>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-xs font-mono">
+                                        <span class="text-sky-400">● Evaporator (°C)</span>
+                                        <span class="text-cyan-300">● Pintu (°C)</span>
+                                        <span class="text-rose-400">--- Batas Bahaya</span>
+                                    </div>
+                                </div>
+
+                                <div class="mm-card rounded-xl p-4">
+                                    <div class="w-full h-72 relative">
+                                        <canvas id="mm-chart-temp" class="w-full h-full block"></canvas>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="mm-card rounded-xl p-4">
+                                        <div class="text-xs font-mono mm-muted mb-2">GRAFIK ARUS KOMPRESOR (AMPERE)</div>
+                                        <div class="w-full h-44 relative">
+                                            <canvas id="mm-chart-curr" class="w-full h-full block"></canvas>
+                                        </div>
+                                    </div>
+                                    <div class="mm-card rounded-xl p-4">
+                                        <div class="text-xs font-mono mm-muted mb-2">GRAFIK KELEMBAPAN RELATIF (RH %)</div>
+                                        <div class="w-full h-44 relative">
+                                            <canvas id="mm-chart-rh" class="w-full h-full block"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ==================== TAB 3: KONTROL (PERSIS FOTO KONTROL) ==================== -->
+                            <div id="mm-tab-kontrol" class="hidden space-y-4">
+                                <div>
+                                    <h3 class="text-xl font-bold">Kontrol alarm dan buzzer</h3>
+                                    <p class="text-xs mm-muted mt-1">
+                                        Sketch Arduino ini tidak menyediakan kontrol PWM atau ON/OFF kompresor. GUI hanya dapat mengirim ACK, menguji buzzer, dan mengatur batas suhu serta arus (SET_LIM).
+                                    </p>
+                                </div>
+
+                                <div class="mm-card rounded-xl p-5 max-w-xl">
+                                    <div class="text-[10px] font-mono uppercase tracking-wider mm-muted">STATUS BUZZER MEGA</div>
+                                    <div id="mm-ctrl-buzzer-state" class="text-2xl font-extrabold mt-1">Buzzer senyap</div>
+                                    <div class="text-xs mm-muted mt-1 pb-4 border-b border-slate-800/70">
+                                        Status sistem: <span id="mm-ctrl-sys-status" class="font-semibold">AMAN</span>
+                                    </div>
+
+                                    <div class="flex flex-wrap items-center gap-3 my-4">
+                                        <button onclick="mmTestBuzzer()" class="mm-card-soft px-4 py-2 rounded-xl text-xs font-bold hover:border-sky-400 transition-all cursor-pointer">
+                                            Uji buzzer
+                                        </button>
+                                        <button onclick="mmAckAlarm()" class="px-4 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-bold transition-all cursor-pointer">
+                                            ACK / Senyapkan alarm
+                                        </button>
+                                    </div>
+
+                                    <p class="text-[11px] mm-muted leading-relaxed">
+                                        ACK membungkam alarm yang sedang berbunyi. Jika status sistem berubah lagi, firmware dapat membunyikan alarm kembali. Uji buzzer mengirim <code class="text-sky-400">BUZZER,1</code> lalu <code class="text-sky-400">BUZZER,0</code>; hindari memakainya saat alarm bahaya sedang aktif karena <code class="text-sky-400">BUZZER,0</code> juga ikut membungkam alarm pada firmware ini.
+                                    </p>
+                                </div>
+
+                                <!-- Simulator Slider Cepat saat Mode DEMO -->
+                                <div class="mm-card rounded-xl p-5 max-w-xl">
+                                    <div class="text-xs font-bold mb-3">Simulasi Nilai Sensor Lokal (Saat Port SIM Aktif)</div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                        <div>
+                                            <label class="mm-muted block mb-1">Suhu Evaporator (°C)</label>
+                                            <input id="mm-sim-evap-input" type="number" step="0.5" value="-18.5" onchange="mmUpdateSimInput()" class="mm-input w-full rounded-lg px-3 py-1.5 font-mono">
+                                        </div>
+                                        <div>
+                                            <label class="mm-muted block mb-1">Suhu Pintu (°C)</label>
+                                            <input id="mm-sim-door-temp-input" type="number" step="0.5" value="-17.0" onchange="mmUpdateSimInput()" class="mm-input w-full rounded-lg px-3 py-1.5 font-mono">
+                                        </div>
+                                        <div>
+                                            <label class="mm-muted block mb-1">Arus Kompresor (A)</label>
+                                            <input id="mm-sim-curr-input" type="number" step="0.05" value="2.35" onchange="mmUpdateSimInput()" class="mm-input w-full rounded-lg px-3 py-1.5 font-mono">
+                                        </div>
+                                        <div>
+                                            <label class="mm-muted block mb-1">Kelembapan RH (%)</label>
+                                            <input id="mm-sim-rh-input" type="number" step="1" value="90.0" onchange="mmUpdateSimInput()" class="mm-input w-full rounded-lg px-3 py-1.5 font-mono">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ==================== TAB 4: RIWAYAT (PERSIS FOTO RIWAYAT) ==================== -->
+                            <div id="mm-tab-riwayat" class="hidden space-y-4">
+                                <div>
+                                    <h3 class="text-xl font-bold">Riwayat dan laporan</h3>
+                                    <p class="text-xs mm-muted mt-0.5">Log sesi ini (di memori browser). Ekspor ke CSV. Ekspor PDF hanya ada di aplikasi WPF.</p>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2.5">
+                                    <button onclick="mmExportCsv()" class="px-3.5 py-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs transition-all cursor-pointer">
+                                        Export CSV
+                                    </button>
+                                    <button onclick="mmClearHistory()" class="mm-card-soft px-3.5 py-1.5 rounded-lg text-xs font-medium hover:border-rose-400 transition-all cursor-pointer">
+                                        Bersihkan
+                                    </button>
+                                    <button disabled class="mm-card-soft px-3.5 py-1.5 rounded-lg text-xs mm-muted opacity-50 cursor-not-allowed">
+                                        Export PDF
+                                    </button>
+                                    <span id="mm-history-count" class="text-xs font-mono mm-muted ml-1">0 baris</span>
+                                </div>
+
+                                <!-- Tabel Riwayat 8 Kolom -->
+                                <div class="mm-card rounded-xl overflow-hidden">
+                                    <div class="overflow-x-auto max-h-72">
+                                        <table class="w-full text-left border-collapse font-mono text-xs">
+                                            <thead class="mm-card-soft border-b border-slate-800/80 mm-muted sticky top-0">
+                                                <tr>
+                                                    <th class="py-2.5 px-3">Waktu</th>
+                                                    <th class="py-2.5 px-3">Evaporator °C</th>
+                                                    <th class="py-2.5 px-3">Pintu °C</th>
+                                                    <th class="py-2.5 px-3">Arus A</th>
+                                                    <th class="py-2.5 px-3">Pintu</th>
+                                                    <th class="py-2.5 px-3">Status</th>
+                                                    <th class="py-2.5 px-3">RH %</th>
+                                                    <th class="py-2.5 px-3">Buzzer</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="mm-history-tbody" class="divide-y divide-slate-800/60"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- Log Event -->
+                                <div>
+                                    <div class="font-bold text-sm mb-2">Log event</div>
+                                    <div class="mm-card rounded-xl overflow-hidden">
+                                        <div class="overflow-x-auto max-h-48">
+                                            <table class="w-full text-left border-collapse font-mono text-xs">
+                                                <thead class="mm-card-soft border-b border-slate-800/80 mm-muted sticky top-0">
+                                                    <tr>
+                                                        <th class="py-2 px-3 w-44">Waktu</th>
+                                                        <th class="py-2 px-3 w-24">Level</th>
+                                                        <th class="py-2 px-3">Pesan</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="mm-event-tbody" class="divide-y divide-slate-800/60"></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ==================== TAB 5: TERMINAL ==================== -->
+                            <div id="mm-tab-terminal" class="hidden space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h3 class="text-xl font-bold">Terminal Serial & Perintah Firmware</h3>
+                                        <p class="text-xs mm-muted">Pantau aliran paket 9 kolom (DATA) serta kirim perintah langsung ke Arduino Mega (ACK, BUZZER,1, BUZZER,0, SET_LIM).</p>
+                                    </div>
+                                    <button onclick="mmClearTerminal()" class="mm-card-soft px-3 py-1.5 rounded-lg text-xs font-mono hover:border-sky-400 cursor-pointer">
+                                        Clear Console
+                                    </button>
+                                </div>
+
+                                <div id="mm-terminal-box" class="bg-slate-950 text-slate-200 rounded-xl p-4 h-72 overflow-y-auto font-mono text-xs space-y-1.5 border border-slate-800"></div>
+
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <input id="mm-terminal-input" type="text" placeholder="Ketik perintah (mis. ACK | BUZZER,1 | BUZZER,0 | SET_LIM,-15.0,4.5)"
+                                           onkeydown="if(event.key==='Enter') mmSendTerminalCmd()"
+                                           class="mm-input flex-1 rounded-xl px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:border-sky-400">
+                                    <button onclick="mmSendTerminalCmd()" class="px-4 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs font-mono cursor-pointer">
+                                        Kirim Perintah
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- ==================== TAB 6: PENGATURAN (PERSIS FOTO PENGATURAN) ==================== -->
+                            <div id="mm-tab-pengaturan" class="hidden space-y-4">
+                                <div>
+                                    <h3 class="text-xl font-bold">Pengaturan</h3>
+                                    <p class="text-xs mm-muted mt-0.5">Atur tampilan dan ambang pemantauan di sisi PC. Nilai bertanda sementara wajib dikonfirmasi dengan firmware sebelum pemakaian nyata.</p>
+                                </div>
+
+                                <div class="mm-card rounded-xl p-5 max-w-2xl space-y-3.5 text-xs">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 items-center gap-2">
+                                        <label class="font-medium">Tema</label>
+                                        <select id="mm-cfg-theme" onchange="mmApplyThemeSelect(this.value)" class="mm-input rounded-lg px-3 py-2 font-mono">
+                                            <option value="dark">Dark</option>
+                                            <option value="light">Light</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 items-center gap-2">
+                                        <label class="font-medium">Suhu waspada (°C) — sementara</label>
+                                        <input id="mm-cfg-temp-warn" type="number" step="0.5" value="-16" class="mm-input rounded-lg px-3 py-2 font-mono">
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 items-center gap-2">
+                                        <label class="font-medium">Suhu bahaya / SET_LIM (°C) — sementara</label>
+                                        <input id="mm-cfg-temp-danger" type="number" step="0.5" value="-15" class="mm-input rounded-lg px-3 py-2 font-mono">
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 items-center gap-2">
+                                        <label class="font-medium">Batas proteksi arus (A) — sementara</label>
+                                        <input id="mm-cfg-curr-max" type="number" step="0.1" value="4.5" oninput="mmUpdateWarnCurrDisplay()" class="mm-input rounded-lg px-3 py-2 font-mono">
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 items-center gap-2">
+                                        <label class="font-medium">RH minimum (%) — sementara</label>
+                                        <input id="mm-cfg-rh-min" type="number" step="1" value="85" class="mm-input rounded-lg px-3 py-2 font-mono">
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 items-center gap-2">
+                                        <label class="font-medium">RH maksimum (%) — sementara</label>
+                                        <input id="mm-cfg-rh-max" type="number" step="1" value="95" class="mm-input rounded-lg px-3 py-2 font-mono">
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 items-center gap-2">
+                                        <label class="font-medium">Alarm pintu terbuka (detik) — sementara</label>
+                                        <input id="mm-cfg-door-sec" type="number" step="1" value="30" class="mm-input rounded-lg px-3 py-2 font-mono">
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 items-center gap-2">
+                                        <label class="font-medium">Titik maksimum grafik</label>
+                                        <input id="mm-cfg-max-points" type="number" step="10" value="600" class="mm-input rounded-lg px-3 py-2 font-mono">
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 items-center gap-2">
+                                        <label class="font-medium">Interval simpan log (detik)</label>
+                                        <input id="mm-cfg-log-sec" type="number" step="1" value="1" class="mm-input rounded-lg px-3 py-2 font-mono">
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 items-center gap-2 pt-1">
+                                        <span class="font-medium">Ambang waspada arus (80% batas)</span>
+                                        <span id="mm-cfg-curr-warn-label" class="font-mono font-bold">3,60 A</span>
+                                    </div>
+
+                                    <label class="flex items-center gap-2.5 pt-2 cursor-pointer">
+                                        <input id="mm-cfg-auto-setlim" type="checkbox" checked class="rounded accent-sky-400">
+                                        <span>Kirim SET_LIM otomatis saat paket DATA pertama (perilaku GUI v2.2)</span>
+                                    </label>
+
+                                    <div class="pt-2">
+                                        <button onclick="mmSaveSettings()" class="px-4 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs transition-all cursor-pointer">
+                                            Simpan pengaturan
+                                        </button>
+                                    </div>
+
+                                    <p class="text-[11px] mm-muted leading-relaxed pt-1">
+                                        Disimpan di browser (localStorage) bila diizinkan. GUI v2.2 TIDAK mengirim BUZZER otomatis. Setelan RH dan pintu berlaku lokal; hanya suhu & arus maksimum yang dikirim lewat SET_LIM.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 02. RINGKASAN: LATAR BELAKANG & SOLUSI ==================== -->
+        <section id="ringkasan" class="py-16 px-4 sm:px-6 lg:px-8 bg-slate-950/50 border-t border-slate-800/80">
             <div class="max-w-7xl mx-auto">
                 <div class="mb-10">
-                    <span class="text-xs font-mono uppercase tracking-widest text-sky-400">01 // Urgensi Rantai Dingin</span>
+                    <span class="text-xs font-mono uppercase tracking-widest text-sky-400">02 // Urgensi Rantai Dingin</span>
                     <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Latar Belakang & Solusi Sistem</h2>
                 </div>
 
@@ -453,7 +1039,7 @@
                             </div>
                             <h3 class="text-lg font-bold text-white mb-2">Kondisi Kritis (-18°C)</h3>
                             <p class="text-sm text-slate-300 leading-relaxed">
-                                Produk pangan beku wajib dijaga stabil pada suhu sekitar <strong>-18°C</strong> selama distribusi untuk mempertahankan kualitas, keamanan pangan, tekstur, dan umur simpan muatan.
+                                Produk pangan beku wajib dijaga stabil pada suhu sekitar <strong>-18°C</strong> sepanjang proses distribusi untuk mempertahankan mutu, keamanan pangan, tekstur, dan masa simpan.
                             </p>
                         </div>
                         <div class="mt-5 pt-4 border-t border-slate-800 text-xs font-mono text-sky-400">
@@ -468,7 +1054,7 @@
                             </div>
                             <h3 class="text-lg font-bold text-white mb-2">Permasalahan Lapangan</h3>
                             <p class="text-sm text-slate-300 leading-relaxed">
-                                Kenaikan suhu akibat gangguan unit pendingin maupun pintu boks yang dibiarkan terbuka berisiko merusak kargo tanpa terdeteksi cepat jika pemantauan masih dilakukan manual.
+                                Fluktuasi suhu akibat gangguan kompresor maupun pintu boks yang terbuka tanpa terpantau dapat merusak kualitas muatan. Pencatatan manual tidak menyediakan riwayat kontinu.
                             </p>
                         </div>
                         <div class="mt-5 pt-4 border-t border-slate-800 text-xs font-mono text-amber-400">
@@ -483,38 +1069,38 @@
                             </div>
                             <h3 class="text-lg font-bold text-white mb-2">Solusi Terintegrasi</h3>
                             <p class="text-sm text-slate-300 leading-relaxed">
-                                Memantau suhu, arus beban, status pintu, dan RH secara <em>real-time</em>, mencatat log ke <strong>MicroSD (CSV)</strong>, menampilkan info pada <strong>LCD 16×2</strong>, membunyikan <strong>Buzzer & LED</strong> saat anomali, serta dapat diatur dari GUI web.
+                                Memantau suhu evaporator, suhu pintu, arus beban, status pintu, dan RH secara <em>real-time</em>, mencatat log ke <strong>MicroSD (DATA.CSV)</strong>, menampilkan info pada <strong>LCD 16×2</strong>, serta memicu <strong>Buzzer & LED</strong> saat anomali.
                             </p>
                         </div>
                         <div class="mt-5 pt-4 border-t border-slate-800 text-xs font-mono text-emerald-400">
-                            REAL-TIME TELEMETRY & CONTROL
+                            REAL-TIME TELEMETRY & LOGGING
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 02. ARSITEKTUR MULTIPROSESOR ==================== -->
-        <section id="arsitektur" class="py-16 px-4 sm:px-6 lg:px-8 bg-slate-950/50 border-t border-slate-800/80">
+        <!-- ==================== 03. ARSITEKTUR MULTIPROSESOR ==================== -->
+        <section id="arsitektur" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
             <div class="max-w-7xl mx-auto">
                 <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div>
-                        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">02 // Topologi Perangkat Keras</span>
+                        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">03 // Topologi Perangkat Keras</span>
                         <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Arsitektur Multiprosesor Master–Slave</h2>
                     </div>
                     <p class="text-sm text-slate-400 max-w-md">
-                        Klik salah satu node di bawah untuk melihat rincian tugas akuisisi sensor, jalur pin, dan contoh paket data.
+                        Klik salah satu node di bawah untuk melihat rincian tugas akuisisi sensor, jalur pin, dan protokol komunikasinya.
                     </p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
                     <div class="lg:col-span-4 flex flex-col gap-5">
-                        <button onclick="selectNode('slave1')" id="node-btn-slave1" class="node-card text-left glass-card rounded-2xl p-5 border-2 border-sky-400 bg-sky-400/5 transition-all">
+                        <button onclick="selectNode('slave1')" id="node-btn-slave1" class="node-card text-left glass-card rounded-2xl p-5 border-2 border-sky-400 bg-sky-400/5 transition-all cursor-pointer">
                             <div class="flex items-center justify-between mb-3">
                                 <span class="px-2.5 py-1 rounded-md bg-sky-400/20 text-sky-300 font-mono text-xs font-bold">SLAVE 1 (NODE S1)</span>
                                 <span class="text-xs font-mono text-slate-400">Arduino Nano</span>
                             </div>
-                            <h3 class="text-base font-bold text-white mb-2">Akuisisi Suhu & Arus Beban</h3>
+                            <h3 class="text-base font-bold text-white mb-2">Akuisisi Suhu Evaporator & Arus</h3>
                             <ul class="space-y-1.5 text-xs text-slate-300">
                                 <li class="flex items-center gap-2"><i data-lucide="thermometer" class="w-3.5 h-3.5 text-sky-400"></i> Sensor Suhu DS18B20 (1-Wire, Pin D2)</li>
                                 <li class="flex items-center gap-2"><i data-lucide="zap" class="w-3.5 h-3.5 text-amber-400"></i> Sensor Arus ACS712 5A (ADC Analog)</li>
@@ -522,14 +1108,14 @@
                             </ul>
                         </button>
 
-                        <button onclick="selectNode('slave2')" id="node-btn-slave2" class="node-card text-left glass-card rounded-2xl p-5 border border-slate-700/80 transition-all">
+                        <button onclick="selectNode('slave2')" id="node-btn-slave2" class="node-card text-left glass-card rounded-2xl p-5 border border-slate-700/80 transition-all cursor-pointer">
                             <div class="flex items-center justify-between mb-3">
                                 <span class="px-2.5 py-1 rounded-md bg-cyan-400/20 text-cyan-300 font-mono text-xs font-bold">SLAVE 2 (NODE S2)</span>
                                 <span class="text-xs font-mono text-slate-400">Arduino Nano</span>
                             </div>
-                            <h3 class="text-base font-bold text-white mb-2">Akuisisi Suhu Ruang & Status Pintu</h3>
+                            <h3 class="text-base font-bold text-white mb-2">Akuisisi Suhu Pintu, RH & Reed Switch</h3>
                             <ul class="space-y-1.5 text-xs text-slate-300">
-                                <li class="flex items-center gap-2"><i data-lucide="thermometer" class="w-3.5 h-3.5 text-sky-400"></i> Sensor Suhu DS18B20 (1-Wire, Pin D2)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="thermometer" class="w-3.5 h-3.5 text-sky-400"></i> Sensor Suhu DS18B20 Pintu (1-Wire, D2)</li>
                                 <li class="flex items-center gap-2"><i data-lucide="door-closed" class="w-3.5 h-3.5 text-emerald-400"></i> Reed Switch Magnetik (Digital D3)</li>
                                 <li class="flex items-center gap-2"><i data-lucide="droplets" class="w-3.5 h-3.5 text-blue-400"></i> Trimpot RV2 1kΩ / Sensor RH (Pin A0)</li>
                             </ul>
@@ -537,7 +1123,7 @@
                     </div>
 
                     <div class="lg:col-span-4 flex flex-col justify-center">
-                        <button onclick="selectNode('master')" id="node-btn-master" class="node-card h-full text-left glass-card rounded-2xl p-6 border border-slate-700/80 transition-all flex flex-col justify-between relative overflow-hidden">
+                        <button onclick="selectNode('master')" id="node-btn-master" class="node-card h-full text-left glass-card rounded-2xl p-6 border border-slate-700/80 transition-all flex flex-col justify-between relative overflow-hidden cursor-pointer">
                             <div class="absolute -right-6 -top-6 w-28 h-28 bg-sky-400/10 rounded-full blur-xl pointer-events-none"></div>
                             <div>
                                 <div class="flex items-center justify-between mb-3">
@@ -546,7 +1132,7 @@
                                 </div>
                                 <h3 class="text-lg font-bold text-white mb-2">Arduino Mega 2560</h3>
                                 <p class="text-xs text-slate-300 leading-relaxed mb-4">
-                                    Mengumpulkan dan memvalidasi paket data UART dari kedua Slave dengan mekanisme <em>timeout</em>, menampilkan informasi lokal, merekam log, mengendalikan alarm, dan menerima perintah kontrol dari web.
+                                    Mengumpulkan dan memvalidasi paket data UART dari kedua Slave dengan mekanisme <em>timeout</em>, menampilkan informasi lokal, merekam log, mengendalikan alarm, serta memproses perintah dari Mega-Mon GUI.
                                 </p>
                                 <div class="space-y-2 text-xs text-slate-200 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
                                     <div class="flex items-center justify-between">
@@ -575,14 +1161,14 @@
                     </div>
 
                     <div class="lg:col-span-4 flex flex-col gap-5">
-                        <button onclick="selectNode('gui')" id="node-btn-gui" class="node-card text-left glass-card rounded-2xl p-5 border border-slate-700/80 transition-all">
+                        <button onclick="selectNode('gui')" id="node-btn-gui" class="node-card text-left glass-card rounded-2xl p-5 border border-slate-700/80 transition-all cursor-pointer">
                             <div class="flex items-center justify-between mb-3">
-                                <span class="px-2.5 py-1 rounded-md bg-purple-400/20 text-purple-300 font-mono text-xs font-bold">WIRELESS & WEB CONTROL</span>
+                                <span class="px-2.5 py-1 rounded-md bg-purple-400/20 text-purple-300 font-mono text-xs font-bold">MEGA-MON & TELEMETRI</span>
                                 <span class="text-xs font-mono text-slate-400">9600 Baud</span>
                             </div>
-                            <h3 class="text-base font-bold text-white mb-2">Bluetooth HC-05 & Serial ↔ Web</h3>
+                            <h3 class="text-base font-bold text-white mb-2">USB Serial & Bluetooth HC-05 ↔ GUI</h3>
                             <p class="text-xs text-slate-300 leading-relaxed">
-                                Meneruskan telemetri <em>real-time</em> ke antarmuka web sekaligus menerima perintah pengaturan (setpoint suhu, mute buzzer, reset/mode) langsung dari browser.
+                                Paket serial 9 kolom dikirim ke antarmuka Mega-Mon untuk pemantauan jarak dekat maupun lewat kabel USB, sekaligus mendukung perintah ACK, uji buzzer, dan SET_LIM.
                             </p>
                         </button>
 
@@ -592,381 +1178,14 @@
                                     <i data-lucide="info" class="w-4 h-4"></i>
                                     <span id="inspector-badge">DETAIL NODE: SLAVE 1</span>
                                 </div>
-                                <h4 id="inspector-title" class="text-sm font-bold text-white mb-2">Sensor Suhu & Arus Kompresor</h4>
+                                <h4 id="inspector-title" class="text-sm font-bold text-white mb-2">Sensor Suhu Evaporator & Arus Kompresor</h4>
                                 <p id="inspector-desc" class="text-xs text-slate-300 leading-relaxed">
-                                    Membaca suhu ruang pendingin via sensor digital DS18B20 (pull-up 4,7kΩ) dan memantau konsumsi arus beban 12V menggunakan modul ACS712 varian 5A (sensitivitas 185 mV/A) yang terhubung ke pin ADC Arduino Nano sebelum dikirim melalui UART TX (D1).
+                                    Membaca suhu evaporator via sensor digital DS18B20 (pull-up 4,7kΩ pada pin D2) dan memantau konsumsi arus beban menggunakan modul ACS712 varian 5A sebelum dikirim melalui UART TX (D1).
                                 </p>
                             </div>
                             <div class="mt-4 bg-slate-950 rounded-lg p-2.5 border border-slate-800">
-                                <div class="text-[10px] font-mono text-slate-500 mb-1">CONTOH FORMAT PAKET UART:</div>
-                                <code id="inspector-packet" class="text-xs font-mono text-emerald-400 break-all">S1,TEMP,-18.5,CURR,2.35,LOAD,21</code>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== 03. GUI SIMULASI & KONEKSI + KONTROL HARDWARE ==================== -->
-        <section id="simulasi-gui" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 relative">
-            <div class="max-w-7xl mx-auto">
-                <!-- Header Section -->
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/30 text-sky-400 text-xs font-mono mb-2">
-                            <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
-                            GUI SIMULATOR + HARDWARE BRIDGE (WEB SERIAL & WEB BLUETOOTH)
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-white">Simulasi GUI, Kontrol Hardware & Akses 3D</h2>
-                        <p class="text-sm text-slate-400 mt-1">
-                            Gunakan dalam mode <strong>Simulasi Virtual</strong> atau hubungkan langsung ke <strong>Hardware Fisik</strong> via USB Serial / Bluetooth HC-05 untuk memantau & mengatur perangkat dari web.
-                        </p>
-                    </div>
-
-                    <!-- Preset & Link 3D -->
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="applyPreset('normal')" class="px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 text-xs font-semibold transition-all flex items-center gap-1.5">
-                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-                            Normal (-18.5°C)
-                        </button>
-                        <button onclick="applyPreset('door_open')" class="px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 text-xs font-semibold transition-all flex items-center gap-1.5">
-                            <i data-lucide="door-open" class="w-3.5 h-3.5"></i>
-                            Pintu Terbuka
-                        </button>
-                        <button onclick="applyPreset('critical')" class="px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 hover:bg-rose-500/25 text-xs font-semibold transition-all flex items-center gap-1.5">
-                            <i data-lucide="flame" class="w-3.5 h-3.5"></i>
-                            Anomali (-4.0°C)
-                        </button>
-                        <a href="FreezerTruck_V8_Hardware3D.html" class="px-3.5 py-2 rounded-xl bg-sky-400 text-slate-950 hover:bg-sky-300 text-xs font-bold transition-all flex items-center gap-1.5 shadow-lg shadow-sky-400/20">
-                            <i data-lucide="box" class="w-3.5 h-3.5"></i>
-                            <span>Simulasi 3D V8</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- BAR KONEKSI HARDWARE LANGSUNG DARI WEB (WEB SERIAL & WEB BLUETOOTH) -->
-                <div class="glass-card rounded-2xl p-4 sm:p-5 border border-sky-400/30 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div class="flex items-start sm:items-center gap-3.5">
-                        <div id="hw-conn-icon-box" class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-sky-400 shrink-0">
-                            <i data-lucide="cable" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="text-xs sm:text-sm font-bold text-white">Koneksi Perangkat Keras (Hardware Bridge)</span>
-                                <span id="hw-conn-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
-                                    MODE SIMULASI LOKAL
-                                </span>
-                            </div>
-                            <p id="hw-conn-info" class="text-xs text-slate-400 mt-0.5">
-                                Hubungkan Arduino Mega / USB-TTL (Web Serial) atau modul Bluetooth (Web Bluetooth) di Chrome/Edge untuk baca telemetri & kirim perintah kontrol langsung.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                        <div class="flex items-center gap-1.5 bg-slate-950/90 border border-slate-800 rounded-xl px-2.5 py-1.5">
-                            <label for="baud-rate-select" class="text-[11px] font-mono text-slate-400">BAUD:</label>
-                            <select id="baud-rate-select" class="bg-transparent text-xs font-mono text-sky-300 focus:outline-none">
-                                <option value="9600" selected>9600</option>
-                                <option value="115200">115200</option>
-                            </select>
-                        </div>
-                        <button id="btn-connect-serial" onclick="connectWebSerial()" class="px-3.5 py-2 rounded-xl bg-sky-400/15 hover:bg-sky-400/25 border border-sky-400/40 text-sky-300 text-xs font-mono font-bold transition-all flex items-center gap-1.5 cursor-pointer">
-                            <i data-lucide="usb" class="w-3.5 h-3.5"></i>
-                            <span>Connect USB Serial</span>
-                        </button>
-                        <button id="btn-connect-ble" onclick="connectWebBluetooth()" class="px-3.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/40 text-indigo-300 text-xs font-mono font-bold transition-all flex items-center gap-1.5 cursor-pointer">
-                            <i data-lucide="bluetooth" class="w-3.5 h-3.5"></i>
-                            <span>Connect Bluetooth</span>
-                        </button>
-                        <button id="btn-disconnect-hw" onclick="disconnectHardware()" class="hidden px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/50 text-rose-300 text-xs font-mono font-bold transition-all items-center gap-1.5 cursor-pointer">
-                            <i data-lucide="unlink" class="w-3.5 h-3.5"></i>
-                            <span>Putuskan</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- MAIN WORKSPACE: GUI DESKTOP (KIRI) + KONTROL & MASTER FISIK (KANAN) -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-                    <!-- PANEL KIRI (7 Kolom): GUI MONITORING -->
-                    <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 border border-sky-400/25 flex flex-col justify-between shadow-2xl">
-                        <div>
-                            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-sky-400">
-                                        <i data-lucide="truck" class="w-5 h-5"></i>
-                                    </div>
-                                    <div>
-                                        <div class="flex items-center gap-2">
-                                            <h3 class="font-bold text-white text-sm sm:text-base">Freezer Truck Telemetry GUI</h3>
-                                            <span class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-mono text-sky-300 border border-slate-700">SM-FR20048</span>
-                                        </div>
-                                        <p class="text-xs text-slate-400">Lokasi: Area Pendingin Utama • Target Suhu: <span id="gui-setpoint-label" class="font-mono text-sky-300">-15.0°C</span></p>
-                                    </div>
-                                </div>
-
-                                <div id="gui-status-badge" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-mono text-xs font-bold flex items-center gap-2">
-                                    <span id="gui-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                                    <span id="gui-status-text">STATUS SISTEM: AMAN</span>
-                                </div>
-                            </div>
-
-                            <!-- 4 Parameter Utama -->
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-5">
-                                <div id="card-temp" class="bg-slate-900/90 rounded-2xl p-4 border border-sky-400/20 transition-all">
-                                    <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
-                                        <span class="flex items-center gap-1.5 font-medium"><i data-lucide="thermometer-snowflake" class="w-4 h-4 text-sky-400"></i> Suhu Kargo (DS18B20)</span>
-                                        <span id="gui-temp-target-badge" class="font-mono text-[11px] text-slate-500">Batas ≤ -15.0°C</span>
-                                    </div>
-                                    <div class="flex items-baseline justify-between">
-                                        <div id="gui-temp-val" class="text-3xl sm:text-4xl font-extrabold font-mono text-sky-400">-18.5°C</div>
-                                        <span id="gui-temp-tag" class="text-[11px] font-mono px-2 py-0.5 rounded bg-sky-400/10 text-sky-300">BEKU OPTIMAL</span>
-                                    </div>
-                                </div>
-
-                                <div id="card-door" class="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 transition-all">
-                                    <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
-                                        <span class="flex items-center gap-1.5 font-medium"><i data-lucide="door-closed" class="w-4 h-4 text-emerald-400"></i> Pintu Kargo (Reed Switch)</span>
-                                        <span class="font-mono text-[11px] text-slate-500">Node S2</span>
-                                    </div>
-                                    <div class="flex items-baseline justify-between">
-                                        <div id="gui-door-val" class="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-400">TERTUTUP</div>
-                                        <span id="gui-door-tag" class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-400/10 text-emerald-300">SEGEL AMAN</span>
-                                    </div>
-                                </div>
-
-                                <div id="card-curr" class="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 transition-all">
-                                    <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
-                                        <span class="flex items-center gap-1.5 font-medium"><i data-lucide="zap" class="w-4 h-4 text-amber-400"></i> Arus Kompresor (ACS712)</span>
-                                        <span class="font-mono text-[11px] text-slate-500">Varian 5A</span>
-                                    </div>
-                                    <div class="flex items-baseline justify-between">
-                                        <div id="gui-curr-val" class="text-2xl sm:text-3xl font-extrabold font-mono text-white">2.35 A</div>
-                                        <span id="gui-curr-tag" class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">BEBAN NORMAL</span>
-                                    </div>
-                                </div>
-
-                                <div class="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 transition-all">
-                                    <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
-                                        <span class="flex items-center gap-1.5 font-medium"><i data-lucide="droplets" class="w-4 h-4 text-cyan-400"></i> Kelembapan / RH</span>
-                                        <span class="font-mono text-[11px] text-slate-500">ADC 10-bit</span>
-                                    </div>
-                                    <div class="flex items-baseline justify-between">
-                                        <div id="gui-rh-val" class="text-2xl sm:text-3xl font-extrabold font-mono text-cyan-300">85.0%</div>
-                                        <span id="gui-adc-val" class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">ADC: 870</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Grafik Tren Suhu Real-Time -->
-                            <div class="bg-slate-950/90 rounded-2xl p-4 border border-slate-800">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="text-xs font-mono text-slate-400">GRAFIK TELEMETRI SUHU REAL-TIME (°C)</span>
-                                    <span id="chart-limit-label" class="text-[11px] font-mono text-rose-400">--- Batas Alarm (-15.0°C)</span>
-                                </div>
-                                <div class="w-full h-36 relative">
-                                    <canvas id="tempChart" class="w-full h-full block"></canvas>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mt-4 pt-3 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono">
-                            <div class="flex items-center gap-2 text-slate-300">
-                                <span class="text-sky-400 font-bold">EVENT TERBARU:</span>
-                                <span id="gui-latest-event">Sistem beroperasi normal pada suhu beku -18.5°C</span>
-                            </div>
-                            <span id="gui-clock" class="text-slate-500">--:--:--</span>
-                        </div>
-                    </div>
-
-                    <!-- PANEL KANAN (5 Kolom): KONTROL SENSOR, PERINTAH HARDWARE & MASTER FISIK -->
-                    <div class="lg:col-span-5 flex flex-col gap-6">
-
-                        <!-- 1. Kontrol Input & Pengaturan Setpoint Hardware -->
-                        <div class="glass-card rounded-3xl p-5 sm:p-6 border border-slate-700/80">
-                            <div class="flex items-center justify-between mb-4">
-                                <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
-                                    <i data-lucide="sliders-horizontal" class="w-4 h-4 text-sky-400"></i>
-                                    Kontrol Parameter & Perintah Hardware
-                                </h3>
-                                <span class="text-[11px] font-mono text-slate-400">Web → Alat</span>
-                            </div>
-
-                            <div class="space-y-4">
-                                <!-- Setpoint Batas Suhu Alarm (Dikirim ke Hardware via CMD:SET_TEMP) -->
-                                <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
-                                    <div class="flex justify-between items-center text-xs mb-1.5">
-                                        <label for="input-setpoint" class="text-slate-200 font-semibold">Setpoint Batas Alarm Suhu</label>
-                                        <span id="label-setpoint" class="font-mono font-bold text-rose-400">-15.0 °C</span>
-                                    </div>
-                                    <div class="flex items-center gap-2.5">
-                                        <input type="range" id="input-setpoint" min="-22" max="5" step="0.5" value="-15.0" class="flex-1">
-                                        <button onclick="sendSetpointToHardware()" class="px-2.5 py-1.5 rounded-lg bg-sky-400/20 hover:bg-sky-400/30 border border-sky-400/40 text-sky-300 font-mono text-[11px] font-bold shrink-0 cursor-pointer" title="Kirim setpoint ke perangkat keras">
-                                            Kirim Set
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <!-- Slider Suhu -->
-                                <div>
-                                    <div class="flex justify-between text-xs mb-1">
-                                        <label for="input-temp" class="text-slate-300 font-medium">Simulasi Suhu DS18B20</label>
-                                        <span id="label-input-temp" class="font-mono font-bold text-sky-400">-18.5 °C</span>
-                                    </div>
-                                    <input type="range" id="input-temp" min="-25" max="10" step="0.5" value="-18.5" class="w-full">
-                                </div>
-
-                                <!-- Slider Arus -->
-                                <div>
-                                    <div class="flex justify-between text-xs mb-1">
-                                        <label for="input-curr" class="text-slate-300 font-medium">Simulasi Arus ACS712 (5A)</label>
-                                        <span id="label-input-curr" class="font-mono font-bold text-amber-400">2.35 A</span>
-                                    </div>
-                                    <input type="range" id="input-curr" min="0" max="5" step="0.05" value="2.35" class="w-full">
-                                </div>
-
-                                <!-- Slider Trimpot / RH -->
-                                <div>
-                                    <div class="flex justify-between text-xs mb-1">
-                                        <label for="input-rh" class="text-slate-300 font-medium">Putaran Trimpot / Sensor RH</label>
-                                        <span id="label-input-rh" class="font-mono font-bold text-cyan-400">85 %</span>
-                                    </div>
-                                    <input type="range" id="input-rh" min="0" max="100" step="1" value="85" class="w-full">
-                                </div>
-
-                                <!-- Toggle Pintu & Kirim Perintah Custom -->
-                                <div class="pt-1 flex items-center justify-between gap-3">
-                                    <div>
-                                        <div class="text-xs font-medium text-slate-200">Reed Switch Pintu Boks</div>
-                                        <div class="text-[11px] text-slate-400">Simulasi buka / tutup pintu</div>
-                                    </div>
-                                    <button id="btn-toggle-door" onclick="toggleDoor()" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 font-mono text-xs font-bold hover:bg-emerald-500/30 transition-all flex items-center gap-1.5 cursor-pointer">
-                                        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-                                        <span id="btn-door-label">PINTU: TERTUTUP</span>
-                                    </button>
-                                </div>
-
-                                <!-- Kirim Perintah Serial / BT Langsung -->
-                                <div class="pt-2 border-t border-slate-800 flex items-center gap-2">
-                                    <input id="custom-cmd-input" type="text" placeholder="Kirim perintah ke alat (mis. STATUS / MUTE / PING)"
-                                           class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs font-mono text-white placeholder:text-slate-600 focus:outline-none focus:border-sky-400">
-                                    <button onclick="sendCustomCommand()" class="px-3.5 py-2 rounded-xl bg-sky-400 text-slate-950 hover:bg-sky-300 text-xs font-mono font-bold flex items-center gap-1.5 cursor-pointer">
-                                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                                        <span>Kirim</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 2. Simulasi Modul Master Fisik (LCD 16x2, LED, Buzzer, Tombol) -->
-                        <div class="glass-card rounded-3xl p-5 sm:p-6 border border-slate-700/80 flex-1 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between mb-3">
-                                    <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
-                                        <i data-lucide="cpu" class="w-4 h-4 text-emerald-400"></i>
-                                        Modul Master Fisik (LCD & Alarm)
-                                    </h3>
-                                    <span class="text-[11px] font-mono text-slate-400">Arduino Mega 2560</span>
-                                </div>
-
-                                <div class="lcd-screen rounded-xl p-3.5 mb-4">
-                                    <div class="flex justify-between text-[9px] font-mono text-blue-200/70 mb-1">
-                                        <span>LCD 16x2 I2C (0x27)</span>
-                                        <span id="lcd-page-indicator">HAL 1/2</span>
-                                    </div>
-                                    <div id="lcd-line-1" class="lcd-text text-white font-bold text-sm sm:text-base whitespace-pre overflow-hidden">T:-18.5C  I:2.35A</div>
-                                    <div id="lcd-line-2" class="lcd-text text-white font-bold text-sm sm:text-base whitespace-pre overflow-hidden mt-0.5">PINTU:TUTUP  AMAN</div>
-                                </div>
-
-                                <div class="grid grid-cols-2 gap-3 mb-4">
-                                    <div class="bg-slate-900/90 rounded-xl p-3 border border-slate-800">
-                                        <div class="text-[10px] font-mono text-slate-400 mb-2">LED INDIKATOR STATUS</div>
-                                        <div class="flex items-center justify-around">
-                                            <div class="flex flex-col items-center gap-1">
-                                                <span id="led-green" class="w-4 h-4 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]"></span>
-                                                <span class="text-[10px] font-mono text-slate-400">NORMAL</span>
-                                            </div>
-                                            <div class="flex flex-col items-center gap-1">
-                                                <span id="led-yellow" class="w-4 h-4 rounded-full bg-amber-950 border border-amber-800"></span>
-                                                <span class="text-[10px] font-mono text-slate-400">WARN</span>
-                                            </div>
-                                            <div class="flex flex-col items-center gap-1">
-                                                <span id="led-red" class="w-4 h-4 rounded-full bg-rose-950 border border-rose-800"></span>
-                                                <span class="text-[10px] font-mono text-slate-400">ALARM</span>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="bg-slate-900/90 rounded-xl p-3 border border-slate-800 flex flex-col justify-between">
-                                        <div class="text-[10px] font-mono text-slate-400">BUZZER ALARM</div>
-                                        <div class="flex items-center gap-2.5 my-auto">
-                                            <div id="buzzer-icon-box" class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-500">
-                                                <i data-lucide="volume-x" id="buzzer-icon" class="w-4 h-4"></i>
-                                            </div>
-                                            <div>
-                                                <div id="buzzer-status" class="text-xs font-mono font-bold text-slate-400">STANDBY</div>
-                                                <div id="buzzer-sub" class="text-[10px] text-slate-500">Tidak berbunyi</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-800">
-                                <button onclick="switchLcdPage()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer">
-                                    <i data-lucide="repeat" class="w-3.5 h-3.5 text-sky-400"></i>
-                                    BTN 1: Ganti Hal LCD
-                                </button>
-                                <button onclick="toggleMuteBuzzer()" id="btn-mute" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer">
-                                    <i data-lucide="bell-off" class="w-3.5 h-3.5 text-amber-400"></i>
-                                    <span id="btn-mute-text">BTN 2: Mute Buzzer</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- SERIAL MONITOR & MICROSD CSV DATA LOGGER -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
-                    <div class="lg:col-span-5 glass-card rounded-3xl p-5 border border-slate-800">
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="terminal" class="w-4 h-4 text-sky-400"></i>
-                                <h4 class="text-xs sm:text-sm font-bold text-white font-mono">SERIAL / BT STREAM & COMMAND LOG</h4>
-                            </div>
-                            <span id="stream-mode-tag" class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-mono">SIM ACTIVE</span>
-                        </div>
-                        <div id="serial-console" class="bg-slate-950 rounded-xl p-3.5 h-44 overflow-y-auto font-mono text-[11px] space-y-1.5 border border-slate-800/90 text-slate-300"></div>
-                    </div>
-
-                    <div class="lg:col-span-7 glass-card rounded-3xl p-5 border border-slate-800 flex flex-col justify-between">
-                        <div>
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="hard-drive" class="w-4 h-4 text-emerald-400"></i>
-                                    <h4 class="text-xs sm:text-sm font-bold text-white font-mono">MICROSD DATA LOGGER (LOG_FR20.CSV)</h4>
-                                </div>
-                                <button onclick="downloadCSV()" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30 text-xs font-mono font-semibold flex items-center gap-1.5 transition-all cursor-pointer">
-                                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                                    Unduh Log CSV
-                                </button>
-                            </div>
-
-                            <div class="overflow-x-auto bg-slate-950 rounded-xl border border-slate-800/90 max-h-44">
-                                <table class="w-full text-left border-collapse font-mono text-[11px]">
-                                    <thead class="bg-slate-900 text-slate-400 sticky top-0">
-                                        <tr>
-                                            <th class="py-2 px-3 border-b border-slate-800">Timestamp</th>
-                                            <th class="py-2 px-3 border-b border-slate-800">Temp(°C)</th>
-                                            <th class="py-2 px-3 border-b border-slate-800">Curr(A)</th>
-                                            <th class="py-2 px-3 border-b border-slate-800">Door</th>
-                                            <th class="py-2 px-3 border-b border-slate-800">RH(%)</th>
-                                            <th class="py-2 px-3 border-b border-slate-800">Alarm</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="csv-table-body" class="divide-y divide-slate-800/60 text-slate-300"></tbody>
-                                </table>
+                                <div class="text-[10px] font-mono text-slate-500 mb-1">CONTOH FORMAT PAKET SERIAL:</div>
+                                <code id="inspector-packet" class="text-xs font-mono text-emerald-400 break-all">DATA,-18.5,-17.0,2.35,0,0,90.0,0,0</code>
                             </div>
                         </div>
                     </div>
@@ -983,7 +1202,7 @@
                         <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Dokumentasi Hasil, Skematik & Layout PCB</h2>
                     </div>
                     <p class="text-xs sm:text-sm text-slate-400 max-w-md">
-                        Klik gambar untuk memperbesar. Unggah foto ke folder <code class="text-sky-300">assets/</code> di repository GitHub agar otomatis muncul.
+                        Klik gambar untuk memperbesar. Unggah foto ke folder <code class="text-sky-300">assets/</code> di GitHub agar tampil otomatis.
                     </p>
                 </div>
 
@@ -1144,7 +1363,7 @@
                         <div class="text-xs font-mono text-cyan-400 mb-1">PROTOKOL #5</div>
                         <h3 class="text-lg font-bold text-white mb-2">SPI Bus (Modul MicroSD)</h3>
                         <p class="text-xs text-slate-300 leading-relaxed">
-                            Antarmuka MOSI, MISO, SCK, dan CS untuk mencatat riwayat telemetri sensor ke kartu MicroSD dalam format CSV.
+                            Antarmuka MOSI, MISO, SCK, dan CS untuk mencatat riwayat telemetri sensor ke kartu MicroSD dalam format DATA.CSV.
                         </p>
                     </div>
                 </div>
@@ -1233,7 +1452,25 @@
         </footer>
     </div>
 
-    <!-- ==================== MODAL LIGHTBOX FOTO ==================== -->
+    <!-- ==================== MODAL PANDUAN MEGA-MON ==================== -->
+    <div id="mm-guide-modal" onclick="mmCloseGuideModal()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="glass-card rounded-3xl max-w-2xl w-full p-6 border border-sky-400/30 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                <h4 class="font-bold text-white text-base">Panduan Koneksi Hardware Mega-Mon</h4>
+                <button onclick="mmCloseGuideModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+                <p><strong class="text-sky-300">1. Mode SIM (Default):</strong> Menampilkan telemetri simulasi firmware 9 kolom secara otomatis tanpa perlu alat terhubung.</p>
+                <p><strong class="text-sky-300">2. Koneksi Hardware Nyata (USB / HC-05):</strong> Pilih <code class="text-sky-300">USB / HC-05 (Web Serial)</code> pada dropdown <strong>PORT</strong> di topbar, pastikan baudrate <strong>9600 baud</strong>, lalu klik <strong>Hubungkan</strong> dan pilih port COM Arduino Mega atau COM Bluetooth Outgoing HC-05 (gunakan Chrome atau Edge).</p>
+                <p><strong class="text-sky-300">3. Format Paket Serial 9 Kolom:</strong> <code class="text-emerald-300">DATA,evapTemp,doorTemp,current,doorState,statusCode,rh,buzzerState,ackState</code></p>
+                <p><strong class="text-sky-300">4. Perintah Kontrol ke Firmware:</strong> <code class="text-amber-300">ACK</code>, <code class="text-amber-300">BUZZER,1</code>, <code class="text-amber-300">BUZZER,0</code>, dan <code class="text-amber-300">SET_LIM,&lt;suhuBahaya&gt;,&lt;batasArus&gt;</code>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL LIGHTBOX FOTO PCB ==================== -->
     <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
         <div onclick="event.stopPropagation()" class="glass-card rounded-3xl max-w-4xl w-full overflow-hidden border border-sky-400/30 shadow-2xl">
             <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800">
@@ -1253,7 +1490,7 @@
     <script>
         lucide.createIcons();
 
-        // Navigasi Halaman 1 <-> Halaman 2
+        // ==================== NAVIGASI HALAMAN 1 <-> HALAMAN 2 ====================
         function enterMainPage() {
             const welcome = document.getElementById('welcome-page');
             const main = document.getElementById('main-page');
@@ -1264,7 +1501,7 @@
                 window.scrollTo({ top: 0, behavior: 'instant' });
                 requestAnimationFrame(() => {
                     main.classList.remove('opacity-0');
-                    drawTempChart();
+                    mmDrawAllCharts();
                 });
             }, 350);
         }
@@ -1293,7 +1530,7 @@
             });
         }
 
-        // Lightbox
+        // Lightbox & Panduan
         function openLightbox(src, title, desc) {
             const modal = document.getElementById('lightbox-modal');
             const img = document.getElementById('lightbox-img');
@@ -1306,12 +1543,723 @@
             };
             modal.classList.remove('hidden');
         }
-
         function closeLightbox() {
             document.getElementById('lightbox-modal').classList.add('hidden');
         }
+        function mmOpenGuideModal() {
+            document.getElementById('mm-guide-modal').classList.remove('hidden');
+        }
+        function mmCloseGuideModal() {
+            document.getElementById('mm-guide-modal').classList.add('hidden');
+        }
 
-        // 16 Komponen
+        // ==================== MEGA-MON GUI ENGINE (SESUAI 4 FOTO) ====================
+        const mmState = {
+            mode: 'SIM', // 'SIM' | 'SERIAL'
+            connected: false,
+            theme: 'dark',
+            activeTab: 'dashboard',
+            evapTemp: -18.5,
+            doorTemp: -17.0,
+            current: 2.35,
+            rh: 90.0,
+            doorOpen: 0,       // 0 = Tertutup, 1 = Terbuka
+            statusCode: 0,     // 0 = AMAN, 1 = WASPADA, 2 = BAHAYA
+            buzzerActive: 0,   // 0 = senyap, 1 = aktif
+            acked: false,
+            pktOk: 0,
+            pktErr: 0,
+            firstDataReceived: false,
+            settings: {
+                tempWarn: -16.0,
+                tempDanger: -15.0,
+                currMax: 4.5,
+                rhMin: 85,
+                rhMax: 95,
+                doorSec: 30,
+                maxPoints: 600,
+                logSec: 1,
+                autoSetLim: true
+            },
+            history: [],
+            events: [],
+            chartData: {
+                evap: [],
+                doorTemp: [],
+                curr: [],
+                rh: []
+            }
+        };
+
+        let mmSerialPort = null;
+        let mmSerialReader = null;
+        let mmReadActive = false;
+        let mmRxBuffer = "";
+        let mmTickCounter = 0;
+
+        function fmtComma(num, dec = 1) {
+            return Number(num).toFixed(dec).replace('.', ',');
+        }
+
+        function mmNowTimestamp() {
+            const d = new Date();
+            const pad = (n) => String(n).padStart(2, '0');
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+        }
+
+        function mmNowShortTime() {
+            return new Date().toTimeString().split(' ')[0];
+        }
+
+        function mmSwitchTab(tabName) {
+            mmState.activeTab = tabName;
+            const tabs = ['dashboard', 'grafik', 'kontrol', 'riwayat', 'terminal', 'pengaturan'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`mm-tab-${t}`);
+                const btn = document.getElementById(`mm-nav-${t}`);
+                if (t === tabName) {
+                    el.classList.remove('hidden');
+                    btn.classList.add('active');
+                } else {
+                    el.classList.add('hidden');
+                    btn.classList.remove('active');
+                }
+            });
+            if (tabName === 'grafik') {
+                requestAnimationFrame(mmDrawAllCharts);
+            }
+        }
+
+        function mmToggleTheme() {
+            const next = mmState.theme === 'dark' ? 'light' : 'dark';
+            mmApplyThemeSelect(next);
+        }
+
+        function mmApplyThemeSelect(theme) {
+            mmState.theme = theme;
+            const shell = document.getElementById('megamon-app');
+            const btn = document.getElementById('mm-theme-btn');
+            const sel = document.getElementById('mm-cfg-theme');
+            if (theme === 'light') {
+                shell.classList.add('mm-light');
+                btn.textContent = '🌙 Tema gelap';
+                if (sel) sel.value = 'light';
+            } else {
+                shell.classList.remove('mm-light');
+                btn.textContent = '☀ Tema terang';
+                if (sel) sel.value = 'dark';
+            }
+            mmDrawAllCharts();
+        }
+
+        function mmOnPortModeChange() {
+            const mode = document.getElementById('mm-port-mode').value;
+            const detail = document.getElementById('mm-port-detail');
+            if (mode === 'SIM') {
+                detail.innerHTML = `<option value="simulasi">(simulasi)</option>`;
+            } else {
+                detail.innerHTML = `<option value="web-serial">COM Arduino Mega / HC-05</option>`;
+            }
+        }
+
+        function mmRefreshPorts() {
+            mmAddEvent('INFO', 'Daftar port serial diperbarui.');
+        }
+
+        async function mmToggleConnect() {
+            const mode = document.getElementById('mm-port-mode').value;
+            if (mode === 'SIM') {
+                if (mmState.connected) {
+                    await mmDisconnectSerial();
+                }
+                mmState.mode = 'SIM';
+                document.getElementById('mm-conn-dot').className = 'w-2 h-2 rounded-full bg-amber-400';
+                document.getElementById('mm-conn-text').textContent = 'DEMO — data dari Mega SIMULASI';
+                document.getElementById('mm-pkt-port').textContent = 'SIM';
+                document.getElementById('mm-mode-title').textContent = 'Mode DEMO — bukan hardware';
+                mmAddEvent('INFO', 'Beralih ke mode SIM (port firmware simulasi).');
+                return;
+            }
+
+            if (mmState.connected) {
+                await mmDisconnectSerial();
+            } else {
+                await mmConnectRealHardware();
+            }
+        }
+
+        async function mmConnectRealHardware() {
+            if (!("serial" in navigator)) {
+                mmAddEvent('WARN', 'Browser tidak mendukung Web Serial API. Gunakan Chrome/Edge desktop.');
+                mmAppendTerminal('[ERR] Web Serial API tidak tersedia di browser ini. Gunakan Chrome/Edge.', 'text-rose-400');
+                return;
+            }
+            try {
+                const baudRate = parseInt(document.getElementById('mm-baud-select').value, 10) || 9600;
+                mmSerialPort = await navigator.serial.requestPort();
+                await mmSerialPort.open({ baudRate });
+
+                mmState.mode = 'SERIAL';
+                mmState.connected = true;
+                mmState.firstDataReceived = false;
+
+                document.getElementById('mm-port-mode').value = 'SERIAL';
+                mmOnPortModeChange();
+                document.getElementById('mm-btn-connect').textContent = 'Putuskan';
+                document.getElementById('mm-btn-connect').className = 'px-3.5 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs transition-all cursor-pointer';
+                document.getElementById('mm-conn-dot').className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+                document.getElementById('mm-conn-text').textContent = `TERHUBUNG — Hardware Serial (${baudRate} baud)`;
+                document.getElementById('mm-pkt-port').textContent = `COM (${baudRate})`;
+                document.getElementById('mm-mode-title').textContent = 'Mode HARDWARE — terhubung ke Arduino Mega';
+                document.getElementById('mm-mode-desc').textContent = `Menerima paket serial 9 kolom langsung dari perangkat keras pada ${baudRate} baud.`;
+
+                mmAddEvent('INFO', `Terhubung ke hardware serial (${baudRate} baud).`);
+                mmAppendTerminal(`[SYS] Serial connected @ ${baudRate} baud`, 'text-emerald-400');
+                mmReadSerialLoop();
+            } catch (err) {
+                mmAddEvent('WARN', `Koneksi serial dibatalkan/gagal: ${err.message}`);
+            }
+        }
+
+        async function mmDisconnectSerial() {
+            mmReadActive = false;
+            try {
+                if (mmSerialReader) {
+                    await mmSerialReader.cancel();
+                    mmSerialReader = null;
+                }
+                if (mmSerialPort) {
+                    await mmSerialPort.close();
+                    mmSerialPort = null;
+                }
+            } catch (_) {}
+            mmState.connected = false;
+            mmState.mode = 'SIM';
+            document.getElementById('mm-btn-connect').textContent = 'Hubungkan';
+            document.getElementById('mm-btn-connect').className = 'px-3.5 py-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs transition-all cursor-pointer';
+            document.getElementById('mm-conn-dot').className = 'w-2 h-2 rounded-full bg-amber-400';
+            document.getElementById('mm-conn-text').textContent = 'DEMO — data dari Mega SIMULASI';
+            document.getElementById('mm-pkt-port').textContent = 'SIM';
+            document.getElementById('mm-mode-title').textContent = 'Mode DEMO — bukan hardware';
+            mmAddEvent('INFO', 'Koneksi hardware diputus. Kembali ke mode SIM.');
+        }
+
+        async function mmReadSerialLoop() {
+            const decoder = new TextDecoder();
+            mmReadActive = true;
+            while (mmSerialPort && mmSerialPort.readable && mmReadActive) {
+                mmSerialReader = mmSerialPort.readable.getReader();
+                try {
+                    while (true) {
+                        const { value, done } = await mmSerialReader.read();
+                        if (done) break;
+                        if (value) {
+                            mmRxBuffer += decoder.decode(value, { stream: true });
+                            const lines = mmRxBuffer.split(/\r?\n/);
+                            mmRxBuffer = lines.pop() || "";
+                            lines.forEach(line => {
+                                if (line.trim()) mmHandleSerialLine(line.trim());
+                            });
+                        }
+                    }
+                } catch (err) {
+                    if (mmReadActive) {
+                        mmAppendTerminal(`[ERR] ${err.message}`, 'text-rose-400');
+                    }
+                } finally {
+                    mmSerialReader.releaseLock();
+                }
+            }
+        }
+
+        async function mmSendSerialCommand(cmd) {
+            mmAppendTerminal(`TX >> ${cmd}`, 'text-sky-400');
+            if (mmState.connected && mmSerialPort && mmSerialPort.writable) {
+                try {
+                    const writer = mmSerialPort.writable.getWriter();
+                    await writer.write(new TextEncoder().encode(cmd + "\n"));
+                    writer.releaseLock();
+                } catch (err) {
+                    mmAppendTerminal(`[ERR TX] ${err.message}`, 'text-rose-400');
+                }
+            }
+        }
+
+        // Parsing paket 9 kolom: DATA,evapTemp,doorTemp,current,doorState,statusCode,rh,buzzerState,ackState
+        function mmHandleSerialLine(line) {
+            mmAppendTerminal(`RX << ${line}`, 'text-slate-300');
+            if (line.startsWith('DATA,')) {
+                const cols = line.split(',');
+                if (cols.length === 9) {
+                    const evap = parseFloat(cols[1]);
+                    const dTemp = parseFloat(cols[2]);
+                    const curr = parseFloat(cols[3]);
+                    const dState = parseInt(cols[4], 10);
+                    const sCode = parseInt(cols[5], 10);
+                    const rhVal = parseFloat(cols[6]);
+                    const buzVal = parseInt(cols[7], 10);
+
+                    if (![evap, dTemp, curr, rhVal].some(isNaN)) {
+                        mmState.evapTemp = evap;
+                        mmState.doorTemp = dTemp;
+                        mmState.current = curr;
+                        mmState.doorOpen = dState === 1 ? 1 : 0;
+                        mmState.statusCode = isNaN(sCode) ? 0 : sCode;
+                        mmState.rh = rhVal;
+                        mmState.buzzerActive = buzVal === 1 ? 1 : 0;
+                        mmState.pktOk++;
+
+                        if (!mmState.firstDataReceived) {
+                            mmState.firstDataReceived = true;
+                            if (mmState.settings.autoSetLim) {
+                                const limCmd = `SET_LIM,${mmState.settings.tempDanger},${mmState.settings.currMax}`;
+                                mmSendSerialCommand(limCmd);
+                                mmAddEvent('INFO', `Mega menerima batas suhu/arus baru (LIMIT_OK).`);
+                            }
+                        }
+                        mmRefreshUI(true);
+                        return;
+                    }
+                }
+                mmState.pktErr++;
+                document.getElementById('mm-pkt-err').textContent = mmState.pktErr;
+            } else if (line.includes('LIMIT_OK')) {
+                mmAddEvent('INFO', 'Mega menerima batas suhu/arus baru (LIMIT_OK).');
+            } else {
+                mmAddEvent('INFO', line);
+            }
+        }
+
+        // Kontrol Buzzer & ACK sesuai foto Kontrol
+        function mmTestBuzzer() {
+            mmSendSerialCommand('BUZZER,1');
+            mmState.buzzerActive = 1;
+            mmRefreshUI(false);
+            mmAddEvent('INFO', 'Uji buzzer dikirim (BUZZER,1 -> BUZZER,0).');
+            setTimeout(() => {
+                mmSendSerialCommand('BUZZER,0');
+                if (mmState.statusCode === 0) {
+                    mmState.buzzerActive = 0;
+                }
+                mmRefreshUI(false);
+            }, 900);
+        }
+
+        function mmAckAlarm() {
+            mmSendSerialCommand('ACK');
+            mmState.acked = true;
+            mmState.buzzerActive = 0;
+            mmAddEvent('INFO', 'ACK dikirim — alarm disenyapkan.');
+            mmRefreshUI(false);
+        }
+
+        function mmSendTerminalCmd() {
+            const inp = document.getElementById('mm-terminal-input');
+            const val = inp.value.trim();
+            if (!val) return;
+            mmSendSerialCommand(val);
+            inp.value = '';
+        }
+
+        function mmClearTerminal() {
+            document.getElementById('mm-terminal-box').innerHTML = '';
+        }
+
+        function mmAppendTerminal(text, cls = 'text-slate-300') {
+            const box = document.getElementById('mm-terminal-box');
+            if (!box) return;
+            box.innerHTML += `<div class="${cls}">[${mmNowShortTime()}] ${text}</div>`;
+            while (box.children.length > 60) box.removeChild(box.firstChild);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        // Demo Helpers
+        function mmToggleDemoDoor() {
+            mmState.doorOpen = mmState.doorOpen === 1 ? 0 : 1;
+            mmState.acked = false;
+            mmEvaluateDemoStatus();
+            mmRefreshUI(true);
+        }
+
+        function mmSetDemoScenario(type) {
+            mmState.acked = false;
+            if (type === 'normal') {
+                mmState.evapTemp = -18.5;
+                mmState.doorTemp = -17.0;
+                mmState.current = 2.35;
+                mmState.rh = 90.0;
+                mmState.doorOpen = 0;
+            } else if (type === 'door') {
+                mmState.evapTemp = -16.5;
+                mmState.doorTemp = -12.0;
+                mmState.current = 2.85;
+                mmState.rh = 94.0;
+                mmState.doorOpen = 1;
+            } else if (type === 'danger') {
+                mmState.evapTemp = -4.5;
+                mmState.doorTemp = -2.0;
+                mmState.current = 4.80;
+                mmState.rh = 76.0;
+                mmState.doorOpen = 1;
+            }
+            document.getElementById('mm-sim-evap-input').value = mmState.evapTemp;
+            document.getElementById('mm-sim-door-temp-input').value = mmState.doorTemp;
+            document.getElementById('mm-sim-curr-input').value = mmState.current;
+            document.getElementById('mm-sim-rh-input').value = mmState.rh;
+            mmEvaluateDemoStatus();
+            mmRefreshUI(true);
+        }
+
+        function mmUpdateSimInput() {
+            mmState.evapTemp = parseFloat(document.getElementById('mm-sim-evap-input').value) || -18.5;
+            mmState.doorTemp = parseFloat(document.getElementById('mm-sim-door-temp-input').value) || -17.0;
+            mmState.current = parseFloat(document.getElementById('mm-sim-curr-input').value) || 2.35;
+            mmState.rh = parseFloat(document.getElementById('mm-sim-rh-input').value) || 90.0;
+            mmState.acked = false;
+            mmEvaluateDemoStatus();
+            mmRefreshUI(true);
+        }
+
+        function mmEvaluateDemoStatus() {
+            const s = mmState.settings;
+            const isDanger = mmState.evapTemp > s.tempDanger || mmState.current > s.currMax || mmState.doorOpen === 1;
+            const isWarn = !isDanger && (mmState.evapTemp > s.tempWarn || mmState.current > s.currMax * 0.8);
+            if (isDanger) {
+                mmState.statusCode = 2;
+                mmState.buzzerActive = mmState.acked ? 0 : 1;
+            } else if (isWarn) {
+                mmState.statusCode = 1;
+                mmState.buzzerActive = 0;
+            } else {
+                mmState.statusCode = 0;
+                mmState.buzzerActive = 0;
+            }
+        }
+
+        // Pengaturan
+        function mmUpdateWarnCurrDisplay() {
+            const maxC = parseFloat(document.getElementById('mm-cfg-curr-max').value) || 4.5;
+            document.getElementById('mm-cfg-curr-warn-label').textContent = `${fmtComma(maxC * 0.8, 2)} A`;
+        }
+
+        function mmSaveSettings() {
+            const s = mmState.settings;
+            s.tempWarn = parseFloat(document.getElementById('mm-cfg-temp-warn').value);
+            s.tempDanger = parseFloat(document.getElementById('mm-cfg-temp-danger').value);
+            s.currMax = parseFloat(document.getElementById('mm-cfg-curr-max').value);
+            s.rhMin = parseFloat(document.getElementById('mm-cfg-rh-min').value);
+            s.rhMax = parseFloat(document.getElementById('mm-cfg-rh-max').value);
+            s.doorSec = parseInt(document.getElementById('mm-cfg-door-sec').value, 10) || 30;
+            s.maxPoints = parseInt(document.getElementById('mm-cfg-max-points').value, 10) || 600;
+            s.logSec = Math.max(1, parseInt(document.getElementById('mm-cfg-log-sec').value, 10) || 1);
+            s.autoSetLim = document.getElementById('mm-cfg-auto-setlim').checked;
+
+            document.getElementById('mm-sidebar-limit-info').textContent = `Batas suhu: ${s.tempDanger} °C`;
+            try {
+                localStorage.setItem('megamon_settings_v2', JSON.stringify(s));
+            } catch (_) {}
+
+            const limCmd = `SET_LIM,${s.tempDanger},${s.currMax}`;
+            mmSendSerialCommand(limCmd);
+            mmAddEvent('INFO', `Mega menerima batas suhu/arus baru (LIMIT_OK).`);
+            if (mmState.mode === 'SIM') {
+                mmEvaluateDemoStatus();
+            }
+            mmRefreshUI(false);
+        }
+
+        function mmLoadSavedSettings() {
+            try {
+                const raw = localStorage.getItem('megamon_settings_v2');
+                if (raw) {
+                    Object.assign(mmState.settings, JSON.parse(raw));
+                }
+            } catch (_) {}
+            const s = mmState.settings;
+            document.getElementById('mm-cfg-temp-warn').value = s.tempWarn;
+            document.getElementById('mm-cfg-temp-danger').value = s.tempDanger;
+            document.getElementById('mm-cfg-curr-max').value = s.currMax;
+            document.getElementById('mm-cfg-rh-min').value = s.rhMin;
+            document.getElementById('mm-cfg-rh-max').value = s.rhMax;
+            document.getElementById('mm-cfg-door-sec').value = s.doorSec;
+            document.getElementById('mm-cfg-max-points').value = s.maxPoints;
+            document.getElementById('mm-cfg-log-sec').value = s.logSec;
+            document.getElementById('mm-cfg-auto-setlim').checked = s.autoSetLim;
+            document.getElementById('mm-sidebar-limit-info').textContent = `Batas suhu: ${s.tempDanger} °C`;
+            mmUpdateWarnCurrDisplay();
+        }
+
+        // Update UI Mega-Mon
+        function mmRefreshUI(recordSample = false) {
+            const { evapTemp, doorTemp, current, rh, doorOpen, statusCode, buzzerActive, settings } = mmState;
+
+            // Angka kartu
+            document.getElementById('mm-val-evap').textContent = fmtComma(evapTemp, 1);
+            document.getElementById('mm-val-door-temp').textContent = fmtComma(doorTemp, 1);
+            document.getElementById('mm-val-curr').textContent = fmtComma(current, 2);
+            document.getElementById('mm-val-rh').textContent = fmtComma(rh, 1);
+            document.getElementById('mm-val-door').textContent = doorOpen === 1 ? 'Terbuka' : 'Tertutup';
+            document.getElementById('mm-pkt-ok').textContent = mmState.pktOk;
+            document.getElementById('mm-pkt-err').textContent = mmState.pktErr;
+
+            // Progress bar proporsional
+            const evapPct = Math.max(5, Math.min(100, ((evapTemp + 25) / 35) * 100));
+            const doorTempPct = Math.max(5, Math.min(100, ((doorTemp + 25) / 35) * 100));
+            const currPct = Math.max(5, Math.min(100, (current / Math.max(1, settings.currMax)) * 100));
+            const rhPct = Math.max(5, Math.min(100, rh));
+
+            document.getElementById('mm-bar-evap').style.width = `${evapPct}%`;
+            document.getElementById('mm-bar-door-temp').style.width = `${doorTempPct}%`;
+            document.getElementById('mm-bar-curr').style.width = `${currPct}%`;
+            document.getElementById('mm-bar-rh').style.width = `${rhPct}%`;
+
+            // Status per kartu
+            const setCardBadge = (badgeId, dotId, barId, state) => {
+                const b = document.getElementById(badgeId);
+                const d = document.getElementById(dotId);
+                const bar = barId ? document.getElementById(barId) : null;
+                if (state === 'danger') {
+                    b.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-rose-500/15 text-rose-400 border border-rose-500/30';
+                    b.textContent = '● BAHAYA';
+                    d.className = 'w-2 h-2 rounded-full bg-rose-400 animate-ping';
+                    if (bar) bar.className = 'h-full bg-rose-400 transition-all duration-300';
+                } else if (state === 'warn') {
+                    b.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/15 text-amber-400 border border-amber-500/30';
+                    b.textContent = '● WASPADA';
+                    d.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+                    if (bar) bar.className = 'h-full bg-amber-400 transition-all duration-300';
+                } else {
+                    b.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+                    b.textContent = '● NORMAL';
+                    d.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                    if (bar) bar.className = 'h-full bg-emerald-400 transition-all duration-300';
+                }
+            };
+
+            setCardBadge('mm-badge-evap', 'mm-dot-evap', 'mm-bar-evap', evapTemp > settings.tempDanger ? 'danger' : (evapTemp > settings.tempWarn ? 'warn' : 'normal'));
+            setCardBadge('mm-badge-door-temp', 'mm-dot-door-temp', 'mm-bar-door-temp', doorTemp > settings.tempDanger + 3 ? 'danger' : 'normal');
+            setCardBadge('mm-badge-curr', 'mm-dot-curr', 'mm-bar-curr', current > settings.currMax ? 'danger' : (current > settings.currMax * 0.8 ? 'warn' : 'normal'));
+            setCardBadge('mm-badge-rh', 'mm-dot-rh', 'mm-bar-rh', (rh < settings.rhMin || rh > settings.rhMax) ? 'warn' : 'normal');
+            setCardBadge('mm-badge-door', 'mm-dot-door', null, doorOpen === 1 ? 'danger' : 'normal');
+
+            // Status keseluruhan (Sidebar, Banner Utama & Tab Kontrol)
+            const overallTitle = document.getElementById('mm-overall-title');
+            const overallDesc = document.getElementById('mm-overall-desc');
+            const sideWord = document.getElementById('mm-sidebar-status-word');
+            const sideDesc = document.getElementById('mm-sidebar-status-desc');
+            const sideDot = document.getElementById('mm-sidebar-dot');
+            const ctrlSys = document.getElementById('mm-ctrl-sys-status');
+
+            if (statusCode === 2) {
+                overallTitle.textContent = 'BAHAYA / ALARM';
+                overallTitle.className = 'text-2xl sm:text-3xl font-extrabold text-rose-400 mt-0.5';
+                overallDesc.textContent = doorOpen === 1 ? 'Pintu kargo terbuka atau suhu melewati batas bahaya!' : 'Suhu / arus melewati ambang batas bahaya!';
+                sideWord.textContent = 'BAHAYA';
+                sideWord.className = 'text-rose-400';
+                sideDesc.textContent = 'Anomali terdeteksi pada sistem kargo.';
+                sideDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-400 animate-ping';
+                ctrlSys.textContent = 'BAHAYA (Kode 2)';
+            } else if (statusCode === 1) {
+                overallTitle.textContent = 'WASPADA';
+                overallTitle.className = 'text-2xl sm:text-3xl font-extrabold text-amber-400 mt-0.5';
+                overallDesc.textContent = 'Parameter mendekati ambang batas yang dikonfigurasi.';
+                sideWord.textContent = 'WASPADA';
+                sideWord.className = 'text-amber-400';
+                sideDesc.textContent = 'Perhatian diperlukan pada suhu/arus.';
+                sideDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+                ctrlSys.textContent = 'WASPADA (Kode 1)';
+            } else {
+                overallTitle.textContent = 'AMAN';
+                overallTitle.className = 'text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-0.5';
+                overallDesc.textContent = 'Semua status yang dilaporkan Mega dalam kondisi aman.';
+                sideWord.textContent = 'AMAN';
+                sideWord.className = 'text-emerald-400';
+                sideDesc.textContent = 'Semua status yang dilaporkan Mega dalam kondisi aman.';
+                sideDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+                ctrlSys.textContent = 'AMAN';
+            }
+
+            const buzText = buzzerActive === 1 ? 'Buzzer aktif' : 'Buzzer senyap';
+            document.getElementById('mm-pill-buzzer').textContent = buzText;
+            document.getElementById('mm-ctrl-buzzer-state').textContent = buzText;
+            document.getElementById('mm-pill-fwcode').textContent = `Kode firmware ${statusCode}`;
+
+            if (recordSample) {
+                mmPushSampleToHistoryAndChart();
+            }
+        }
+
+        function mmPushSampleToHistoryAndChart() {
+            const ts = mmNowTimestamp();
+            const row = {
+                waktu: ts,
+                evap: fmtComma(mmState.evapTemp, 1),
+                doorTemp: fmtComma(mmState.doorTemp, 1),
+                curr: fmtComma(mmState.current, 2),
+                door: mmState.doorOpen,
+                status: mmState.statusCode,
+                rh: fmtComma(mmState.rh, 1),
+                buzzer: mmState.buzzerActive === 1 ? 'ON' : ''
+            };
+            mmState.history.unshift(row);
+            if (mmState.history.length > 500) mmState.history.pop();
+
+            // Render Tabel Riwayat
+            const tbody = document.getElementById('mm-history-tbody');
+            tbody.innerHTML = mmState.history.slice(0, 60).map(r => `
+                <tr class="hover:bg-sky-400/5">
+                    <td class="py-2 px-3">${r.waktu}</td>
+                    <td class="py-2 px-3">${r.evap}</td>
+                    <td class="py-2 px-3">${r.doorTemp}</td>
+                    <td class="py-2 px-3">${r.curr}</td>
+                    <td class="py-2 px-3">${r.door}</td>
+                    <td class="py-2 px-3">${r.status}</td>
+                    <td class="py-2 px-3">${r.rh}</td>
+                    <td class="py-2 px-3">${r.buzzer}</td>
+                </tr>
+            `).join('');
+            document.getElementById('mm-history-count').textContent = `${mmState.history.length} baris`;
+
+            // Update Grafik Data
+            const maxPts = mmState.settings.maxPoints || 600;
+            const cd = mmState.chartData;
+            cd.evap.push(mmState.evapTemp);
+            cd.doorTemp.push(mmState.doorTemp);
+            cd.curr.push(mmState.current);
+            cd.rh.push(mmState.rh);
+            if (cd.evap.length > maxPts) {
+                cd.evap.shift();
+                cd.doorTemp.shift();
+                cd.curr.shift();
+                cd.rh.shift();
+            }
+            if (mmState.activeTab === 'grafik') {
+                mmDrawAllCharts();
+            }
+        }
+
+        function mmAddEvent(level, msg) {
+            const fullTs = mmNowTimestamp();
+            const shortTs = mmNowShortTime();
+            mmState.events.unshift({ fullTs, shortTs, level, msg });
+            if (mmState.events.length > 100) mmState.events.pop();
+
+            // Event terbaru di Dashboard
+            const dashEl = document.getElementById('mm-dashboard-events');
+            dashEl.innerHTML = mmState.events.slice(0, 12).map(ev => `
+                <div class="flex items-start gap-3">
+                    <span class="mm-muted shrink-0">${ev.shortTs}</span>
+                    <span class="font-bold shrink-0 ${ev.level === 'WARN' ? 'text-amber-400' : 'text-sky-400'}">${ev.level}</span>
+                    <span>${ev.msg}</span>
+                </div>
+            `).join('');
+
+            // Tabel Log Event di Tab Riwayat
+            const evBody = document.getElementById('mm-event-tbody');
+            evBody.innerHTML = mmState.events.slice(0, 40).map(ev => `
+                <tr>
+                    <td class="py-2 px-3">${ev.fullTs}</td>
+                    <td class="py-2 px-3 font-bold ${ev.level === 'WARN' ? 'text-amber-400' : 'text-sky-400'}">${ev.level}</td>
+                    <td class="py-2 px-3">${ev.msg}</td>
+                </tr>
+            `).join('');
+        }
+
+        function mmExportCsv() {
+            let csv = "Waktu,Evaporator_C,Pintu_C,Arus_A,Pintu,Status,RH_Persen,Buzzer\n";
+            mmState.history.forEach(r => {
+                csv += `"${r.waktu}","${r.evap}","${r.doorTemp}","${r.curr}",${r.door},${r.status},"${r.rh}","${r.buzzer}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `MegaMon_Riwayat_${Date.now()}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function mmClearHistory() {
+            mmState.history = [];
+            document.getElementById('mm-history-tbody').innerHTML = '';
+            document.getElementById('mm-history-count').textContent = '0 baris';
+            mmAddEvent('INFO', 'Riwayat sesi dibersihkan.');
+        }
+
+        // Drawing Charts
+        function mmDrawLineCanvas(canvasId, seriesList, minY, maxY, limitVal = null) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            const pad = 26;
+            ctx.clearRect(0, 0, w, h);
+
+            const getY = (v) => {
+                const clamped = Math.max(minY, Math.min(maxY, v));
+                return h - pad - ((clamped - minY) / (maxY - minY)) * (h - pad * 2);
+            };
+
+            // Grid horizontal
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 4; i++) {
+                const y = pad + (i / 4) * (h - pad * 2);
+                ctx.beginPath();
+                ctx.moveTo(pad, y);
+                ctx.lineTo(w - pad, y);
+                ctx.stroke();
+            }
+
+            // Garis Batas Bahaya
+            if (limitVal !== null) {
+                const ly = getY(limitVal);
+                ctx.beginPath();
+                ctx.setLineDash([5, 5]);
+                ctx.strokeStyle = 'rgba(244, 63, 94, 0.7)';
+                ctx.lineWidth = 1.5;
+                ctx.moveTo(pad, ly);
+                ctx.lineTo(w - pad, ly);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+
+            seriesList.forEach(s => {
+                const arr = s.data;
+                if (arr.length < 2) return;
+                const stepX = (w - pad * 2) / (arr.length - 1);
+                ctx.beginPath();
+                ctx.strokeStyle = s.color;
+                ctx.lineWidth = 2.2;
+                arr.forEach((val, i) => {
+                    const x = pad + i * stepX;
+                    const y = getY(val);
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+            });
+        }
+
+        function mmDrawAllCharts() {
+            const cd = mmState.chartData;
+            mmDrawLineCanvas('mm-chart-temp', [
+                { data: cd.evap, color: '#38bdf8' },
+                { data: cd.doorTemp, color: '#67e8f9' }
+            ], -25, 10, mmState.settings.tempDanger);
+            mmDrawLineCanvas('mm-chart-curr', [{ data: cd.curr, color: '#fbbf24' }], 0, 6, mmState.settings.currMax);
+            mmDrawLineCanvas('mm-chart-rh', [{ data: cd.rh, color: '#34d399' }], 0, 100, null);
+        }
+
+        // ==================== 16 KOMPONEN & NODE INSPECTOR ====================
         const componentsList = [
             { no: "01", name: "Arduino Mega 2560", role: "Master Node Controller", desc: "Mikrokontroler ATmega2560 pusat pengolah paket UART, LCD, MicroSD, & alarm." },
             { no: "02", name: "Arduino Nano (2 Unit)", role: "Slave 1 & Slave 2", desc: "Mikrokontroler ATmega328P ringkas untuk akuisisi sensor lokal dekat titik ukur." },
@@ -1320,7 +2268,7 @@
             { no: "05", name: "Reed Switch Magnetik", role: "Deteksi Pintu Kargo", desc: "Sakelar magnetik mendeteksi kondisi pintu boks tertutup atau terbuka." },
             { no: "06", name: "Trimpot / Sensor RH", role: "Simulasi Analog / RH", desc: "Pembagi tegangan analog ADC 10-bit untuk simulasi atau pembacaan kelembapan relatif." },
             { no: "07", name: "LCD 16×2 + Modul I²C", role: "Penampil Lokal", desc: "Layar 32 karakter dengan ekspander PCF8574 (SDA/SCL) menampilkan status langsung." },
-            { no: "08", name: "Modul MicroSD", role: "Data Logger Non-Volatil", desc: "Merekam riwayat telemetri secara berkala dalam format CSV melalui antarmuka SPI." },
+            { no: "08", name: "Modul MicroSD", role: "Data Logger Non-Volatil", desc: "Merekam riwayat telemetri secara berkala dalam format DATA.CSV melalui antarmuka SPI." },
             { no: "09", name: "Bluetooth HC-05", role: "Telemetri Nirkabel", desc: "Mengirimkan aliran data serial UART (9600 baud) dari Master ke GUI komputer." },
             { no: "10", name: "Buzzer Alarm", role: "Peringatan Audio", desc: "Transduser suara aktif yang berbunyi otomatis ketika suhu atau pintu mengalami anomali." },
             { no: "11", name: "LED Indikator & Status", role: "Peringatan Visual", desc: "Indikator warna hijau (normal), kuning (peringatan), dan merah (kondisi bahaya)." },
@@ -1365,31 +2313,30 @@
             }
         }
 
-        // Node Inspector
         const nodeDetails = {
             slave1: {
                 badge: "DETAIL NODE: SLAVE 1 (ARDUINO NANO)",
                 title: "Akuisisi Suhu Evaporator & Arus Kompresor",
-                desc: "Membaca suhu ruang pendingin via sensor digital DS18B20 (pull-up 4,7kΩ pada pin D2) dan memantau konsumsi arus beban 12V menggunakan modul ACS712 varian 5A yang terhubung ke pin ADC sebelum dikirim melalui UART TX (D1).",
+                desc: "Membaca suhu evaporator via sensor digital DS18B20 (pull-up 4,7kΩ pada pin D2) dan memantau konsumsi arus beban menggunakan modul ACS712 varian 5A sebelum dikirim melalui UART TX (D1).",
                 packet: "S1,TEMP,-18.5,CURR,2.35,LOAD,21"
             },
             slave2: {
                 badge: "DETAIL NODE: SLAVE 2 (ARDUINO NANO)",
-                title: "Deteksi Pintu Kargo & Kelembapan (RH)",
-                desc: "Membaca status buka/tutup pintu boks menggunakan sensor magnetik Reed Switch (pin D3) serta nilai analog trimpot/sensor RH pada pin A0.",
-                packet: "S2,TEMP,-18.2,DOOR,CLOSED,RH,85"
+                title: "Deteksi Pintu Kargo, Suhu Pintu & Kelembapan (RH)",
+                desc: "Membaca suhu area pintu via DS18B20, status buka/tutup pintu boks menggunakan Reed Switch (pin D3), serta nilai analog trimpot/sensor RH pada pin A0.",
+                packet: "S2,DTEMP,-17.0,DOOR,0,RH,90.0"
             },
             master: {
                 badge: "DETAIL NODE: MASTER (ARDUINO MEGA 2560)",
                 title: "Koordinator Data, LCD 16×2, MicroSD & Alarm",
-                desc: "Menerima paket serial dari Slave 1 & 2, menampilkan ringkasan ke LCD 16×2 (I²C), mencatat ke MicroSD (SPI CSV), mengaktifkan Buzzer/LED saat anomali, serta memproses perintah kontrol dari web.",
-                packet: "MASTER_OK | LOG_SAVED | ALARM:OFF"
+                desc: "Menerima paket serial dari Slave 1 & 2, menampilkan ringkasan ke LCD 16×2 (I²C), menyimpan DATA.CSV ke MicroSD (SPI), serta memproses perintah ACK, BUZZER, dan SET_LIM.",
+                packet: "DATA,-18.5,-17.0,2.35,0,0,90.0,0,0"
             },
             gui: {
-                badge: "DETAIL NODE: BLUETOOTH HC-05 / SERIAL ↔ WEB",
-                title: "Telemetri & Kontrol Dua Arah dari Browser",
-                desc: "Menghubungkan perangkat keras ke antarmuka web melalui Web Serial (USB) atau Web Bluetooth (BLE/HC-05) untuk memantau data dan mengirim pengaturan seperti setpoint suhu atau mute alarm.",
-                packet: "CMD:SET_TEMP:-15.0 | CMD:MUTE"
+                badge: "DETAIL NODE: MEGA-MON & BLUETOOTH HC-05 / USB",
+                title: "Pemantauan & Kontrol Dua Arah",
+                desc: "Menerima paket serial 9 kolom dari Arduino Mega (via USB COM maupun HC-05 Outgoing COM) serta mengirim ACK, BUZZER,1/0, dan SET_LIM.",
+                packet: "SET_LIM,-15.0,4.5"
             }
         };
 
@@ -1408,597 +2355,50 @@
             document.getElementById('inspector-packet').textContent = data.packet;
         }
 
-        // ==================== STATE SIMULASI & HARDWARE BRIDGE ====================
-        let simState = {
-            temp: -18.5,
-            curr: 2.35,
-            rh: 85,
-            setpoint: -15.0,
-            doorOpen: false,
-            lcdPage: 1,
-            buzzerMuted: false,
-            hwConnected: false,
-            hwType: null, // 'serial' | 'ble'
-            tempHistory: [-18.8, -18.7, -18.6, -18.6, -18.5, -18.5, -18.4, -18.5, -18.5, -18.5],
-            csvLogs: []
-        };
-
-        let serialPort = null;
-        let serialReader = null;
-        let serialWriter = null;
-        let serialReadLoopActive = false;
-        let bleCharacteristic = null;
-        let rxBuffer = "";
-
-        const inputTemp = document.getElementById('input-temp');
-        const inputCurr = document.getElementById('input-curr');
-        const inputRh = document.getElementById('input-rh');
-        const inputSetpoint = document.getElementById('input-setpoint');
-
-        inputTemp.addEventListener('input', (e) => {
-            simState.temp = parseFloat(e.target.value);
-            simState.buzzerMuted = false;
-            updateSimulation(true);
-        });
-
-        inputCurr.addEventListener('input', (e) => {
-            simState.curr = parseFloat(e.target.value);
-            updateSimulation(true);
-        });
-
-        inputRh.addEventListener('input', (e) => {
-            simState.rh = parseInt(e.target.value, 10);
-            updateSimulation(true);
-        });
-
-        inputSetpoint.addEventListener('input', (e) => {
-            simState.setpoint = parseFloat(e.target.value);
-            document.getElementById('label-setpoint').textContent = `${simState.setpoint.toFixed(1)} °C`;
-            document.getElementById('gui-setpoint-label').textContent = `${simState.setpoint.toFixed(1)}°C`;
-            document.getElementById('gui-temp-target-badge').textContent = `Batas ≤ ${simState.setpoint.toFixed(1)}°C`;
-            document.getElementById('chart-limit-label').textContent = `--- Batas Alarm (${simState.setpoint.toFixed(1)}°C)`;
-            updateSimulation(false);
-            drawTempChart();
-        });
-
-        function toggleDoor() {
-            simState.doorOpen = !simState.doorOpen;
-            simState.buzzerMuted = false;
-            sendCommandToHardware(simState.doorOpen ? "CMD:DOOR_OPEN" : "CMD:DOOR_CLOSE");
-            updateSimulation(true);
-        }
-
-        function switchLcdPage() {
-            simState.lcdPage = simState.lcdPage === 1 ? 2 : 1;
-            sendCommandToHardware("CMD:LCD_PAGE");
-            updateSimulation(false);
-        }
-
-        function toggleMuteBuzzer() {
-            simState.buzzerMuted = !simState.buzzerMuted;
-            sendCommandToHardware(simState.buzzerMuted ? "CMD:MUTE_ON" : "CMD:MUTE_OFF");
-            updateSimulation(false);
-        }
-
-        function sendSetpointToHardware() {
-            const cmd = `CMD:SET_TEMP:${simState.setpoint.toFixed(1)}`;
-            sendCommandToHardware(cmd);
-            appendConsoleLog(`TX CMD -> ${cmd}`, "text-sky-400 font-bold");
-        }
-
-        function sendCustomCommand() {
-            const inputEl = document.getElementById('custom-cmd-input');
-            const cmd = inputEl.value.trim();
-            if (!cmd) return;
-            sendCommandToHardware(cmd);
-            appendConsoleLog(`TX CMD -> ${cmd}`, "text-amber-300 font-bold");
-            inputEl.value = "";
-        }
-
-        async function sendCommandToHardware(cmdStr) {
-            const payload = cmdStr.endsWith("\n") ? cmdStr : cmdStr + "\n";
-            if (!simState.hwConnected) return;
-
-            try {
-                if (simState.hwType === 'serial' && serialPort && serialPort.writable) {
-                    const writer = serialPort.writable.getWriter();
-                    await writer.write(new TextEncoder().encode(payload));
-                    writer.releaseLock();
-                } else if (simState.hwType === 'ble' && bleCharacteristic) {
-                    await bleCharacteristic.writeValue(new TextEncoder().encode(payload));
-                }
-            } catch (err) {
-                appendConsoleLog(`ERR TX -> ${err.message}`, "text-rose-400");
-            }
-        }
-
-        // ==================== WEB SERIAL & WEB BLUETOOTH ====================
-        async function connectWebSerial() {
-            if (!("serial" in navigator)) {
-                appendConsoleLog("Browser ini belum mendukung Web Serial API. Gunakan Chrome/Edge desktop via HTTPS/localhost atau gunakan mode Simulasi.", "text-amber-400");
-                return;
-            }
-            try {
-                const baudRate = parseInt(document.getElementById('baud-rate-select').value, 10) || 9600;
-                serialPort = await navigator.serial.requestPort();
-                await serialPort.open({ baudRate });
-                simState.hwConnected = true;
-                simState.hwType = 'serial';
-                setHardwareConnectedUI(`TERHUBUNG VIA USB SERIAL (${baudRate} bps)`);
-                appendConsoleLog(`CONNECTED -> Web Serial @ ${baudRate} bps`, "text-emerald-400 font-bold");
-                readSerialLoop();
-            } catch (err) {
-                appendConsoleLog(`SERIAL CANCEL/ERR -> ${err.message}`, "text-rose-400");
-            }
-        }
-
-        async function readSerialLoop() {
-            const decoder = new TextDecoder();
-            serialReadLoopActive = true;
-            while (serialPort && serialPort.readable && serialReadLoopActive) {
-                serialReader = serialPort.readable.getReader();
-                try {
-                    while (true) {
-                        const { value, done } = await serialReader.read();
-                        if (done) break;
-                        if (value) {
-                            rxBuffer += decoder.decode(value, { stream: true });
-                            const lines = rxBuffer.split(/\r?\n/);
-                            rxBuffer = lines.pop() || "";
-                            lines.forEach(line => {
-                                if (line.trim()) handleIncomingHardwareLine(line.trim());
-                            });
-                        }
-                    }
-                } catch (err) {
-                    if (serialReadLoopActive) {
-                        appendConsoleLog(`RX ERR -> ${err.message}`, "text-rose-400");
-                    }
-                } finally {
-                    serialReader.releaseLock();
-                }
-            }
-        }
-
-        async function connectWebBluetooth() {
-            if (!("bluetooth" in navigator)) {
-                appendConsoleLog("Browser ini belum mendukung Web Bluetooth API. Gunakan Chrome/Edge yang mendukung BLE atau gunakan mode Simulasi.", "text-amber-400");
-                return;
-            }
-            try {
-                const device = await navigator.bluetooth.requestDevice({
-                    acceptAllDevices: true,
-                    optionalServices: ["0000ffe0-0000-1000-8000-00805f9b34fb"]
-                });
-                const server = await device.gatt.connect();
-                const service = await server.getPrimaryService("0000ffe0-0000-1000-8000-00805f9b34fb");
-                bleCharacteristic = await service.getCharacteristic("0000ffe1-0000-1000-8000-00805f9b34fb");
-                await bleCharacteristic.startNotifications();
-                bleCharacteristic.addEventListener("characteristicvaluechanged", (event) => {
-                    const chunk = new TextDecoder().decode(event.target.value);
-                    rxBuffer += chunk;
-                    const lines = rxBuffer.split(/\r?\n/);
-                    rxBuffer = lines.pop() || "";
-                    lines.forEach(line => {
-                        if (line.trim()) handleIncomingHardwareLine(line.trim());
-                    });
-                });
-
-                simState.hwConnected = true;
-                simState.hwType = 'ble';
-                setHardwareConnectedUI(`TERHUBUNG VIA BLUETOOTH (${device.name || 'Device'})`);
-                appendConsoleLog(`CONNECTED -> BLE ${device.name || 'Device'}`, "text-emerald-400 font-bold");
-            } catch (err) {
-                appendConsoleLog(`BLE CANCEL/ERR -> ${err.message}`, "text-rose-400");
-            }
-        }
-
-        async function disconnectHardware() {
-            serialReadLoopActive = false;
-            try {
-                if (serialReader) {
-                    await serialReader.cancel();
-                    serialReader = null;
-                }
-                if (serialPort) {
-                    await serialPort.close();
-                    serialPort = null;
-                }
-            } catch (_) {}
-            bleCharacteristic = null;
-            simState.hwConnected = false;
-            simState.hwType = null;
-            setHardwareDisconnectedUI();
-            appendConsoleLog("DISCONNECTED -> Kembali ke Mode Simulasi Lokal", "text-slate-400");
-        }
-
-        function setHardwareConnectedUI(labelText) {
-            document.getElementById('hw-conn-badge').textContent = labelText;
-            document.getElementById('hw-conn-badge').className = "px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
-            document.getElementById('stream-mode-tag').textContent = "HW LIVE";
-            document.getElementById('stream-mode-tag').className = "px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-mono";
-            document.getElementById('btn-disconnect-hw').classList.remove('hidden');
-            document.getElementById('btn-disconnect-hw').classList.add('inline-flex');
-        }
-
-        function setHardwareDisconnectedUI() {
-            document.getElementById('hw-conn-badge').textContent = "MODE SIMULASI LOKAL";
-            document.getElementById('hw-conn-badge').className = "px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700";
-            document.getElementById('stream-mode-tag').textContent = "SIM ACTIVE";
-            document.getElementById('stream-mode-tag').className = "px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-mono";
-            document.getElementById('btn-disconnect-hw').classList.add('hidden');
-            document.getElementById('btn-disconnect-hw').classList.remove('inline-flex');
-        }
-
-        // Parsing data masuk dari hardware (mendukung format CSV: temp,curr,door,rh atau key-value)
-        function handleIncomingHardwareLine(line) {
-            appendConsoleLog(`RX HW <- ${line}`, "text-cyan-300");
-
-            const tempMatch = line.match(/(?:TEMP|T)[:=]\s*(-?\d+(?:\.\d+)?)/i);
-            const currMatch = line.match(/(?:CURR|I)[:=]\s*(\d+(?:\.\d+)?)/i);
-            const rhMatch = line.match(/(?:RH)[:=]\s*(\d+(?:\.\d+)?)/i);
-            const doorMatch = line.match(/(?:DOOR|D)[:=]\s*(OPEN|CLOSED|BUKA|TUTUP|1|0)/i);
-
-            let updated = false;
-            if (tempMatch) {
-                simState.temp = parseFloat(tempMatch[1]);
-                inputTemp.value = simState.temp;
-                updated = true;
-            }
-            if (currMatch) {
-                simState.curr = parseFloat(currMatch[1]);
-                inputCurr.value = simState.curr;
-                updated = true;
-            }
-            if (rhMatch) {
-                simState.rh = Math.round(parseFloat(rhMatch[1]));
-                inputRh.value = simState.rh;
-                updated = true;
-            }
-            if (doorMatch) {
-                const v = doorMatch[1].toUpperCase();
-                simState.doorOpen = (v === "OPEN" || v === "BUKA" || v === "1");
-                updated = true;
-            }
-
-            if (!updated) {
-                const parts = line.split(",").map(s => s.trim());
-                if (parts.length >= 2 && !isNaN(parseFloat(parts[0]))) {
-                    simState.temp = parseFloat(parts[0]);
-                    inputTemp.value = simState.temp;
-                    if (!isNaN(parseFloat(parts[1]))) {
-                        simState.curr = parseFloat(parts[1]);
-                        inputCurr.value = simState.curr;
-                    }
-                    if (parts[2]) {
-                        const d = parts[2].toUpperCase();
-                        simState.doorOpen = (d === "OPEN" || d === "BUKA" || d === "1");
-                    }
-                    if (parts[3] && !isNaN(parseFloat(parts[3]))) {
-                        simState.rh = Math.round(parseFloat(parts[3]));
-                        inputRh.value = simState.rh;
-                    }
-                    updated = true;
-                }
-            }
-
-            if (updated) {
-                updateSimulation(true);
-            }
-        }
-
-        function appendConsoleLog(text, colorClass = "text-slate-300") {
-            const serialConsole = document.getElementById('serial-console');
-            const timeStr = getFormattedTime();
-            serialConsole.innerHTML += `<div class="${colorClass}">[${timeStr}] ${text}</div>`;
-            while (serialConsole.children.length > 35) {
-                serialConsole.removeChild(serialConsole.firstChild);
-            }
-            serialConsole.scrollTop = serialConsole.scrollHeight;
-        }
-
-        function applyPreset(type) {
-            simState.buzzerMuted = false;
-            if (type === 'normal') {
-                simState.temp = -18.5;
-                simState.curr = 2.35;
-                simState.rh = 85;
-                simState.doorOpen = false;
-            } else if (type === 'door_open') {
-                simState.temp = -15.5;
-                simState.curr = 2.80;
-                simState.rh = 92;
-                simState.doorOpen = true;
-            } else if (type === 'critical') {
-                simState.temp = -4.0;
-                simState.curr = 0.45;
-                simState.rh = 65;
-                simState.doorOpen = true;
-            }
-            inputTemp.value = simState.temp;
-            inputCurr.value = simState.curr;
-            inputRh.value = simState.rh;
-            updateSimulation(true);
-        }
-
-        function getFormattedTime() {
-            return new Date().toTimeString().split(' ')[0];
-        }
-
-        function updateSimulation(logChange = false) {
-            const { temp, curr, rh, setpoint, doorOpen, lcdPage, buzzerMuted } = simState;
-
-            document.getElementById('label-input-temp').textContent = `${temp.toFixed(1)} °C`;
-            document.getElementById('label-input-curr').textContent = `${curr.toFixed(2)} A`;
-            document.getElementById('label-input-rh').textContent = `${rh} %`;
-
-            const btnDoor = document.getElementById('btn-toggle-door');
-            const btnDoorLabel = document.getElementById('btn-door-label');
-            if (doorOpen) {
-                btnDoor.className = "px-3.5 py-2 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-300 font-mono text-xs font-bold hover:bg-rose-500/30 transition-all flex items-center gap-1.5 cursor-pointer";
-                btnDoorLabel.textContent = "PINTU: TERBUKA";
-            } else {
-                btnDoor.className = "px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 font-mono text-xs font-bold hover:bg-emerald-500/30 transition-all flex items-center gap-1.5 cursor-pointer";
-                btnDoorLabel.textContent = "PINTU: TERTUTUP";
-            }
-
-            const isTempHigh = temp > setpoint;
-            const isTempWarn = !isTempHigh && temp > (setpoint - 2.0);
-            const isAlarm = isTempHigh || doorOpen;
-            const isWarning = !isAlarm && (isTempWarn || curr > 4.0);
-
-            const guiTempVal = document.getElementById('gui-temp-val');
-            const guiTempTag = document.getElementById('gui-temp-tag');
-            const cardTemp = document.getElementById('card-temp');
-            guiTempVal.textContent = `${temp.toFixed(1)}°C`;
-
-            if (isTempHigh) {
-                guiTempVal.className = "text-3xl sm:text-4xl font-extrabold font-mono text-rose-400";
-                guiTempTag.className = "text-[11px] font-mono px-2 py-0.5 rounded bg-rose-500/20 text-rose-300";
-                guiTempTag.textContent = "SUHU KRITIS!";
-                cardTemp.className = "bg-rose-950/30 rounded-2xl p-4 border border-rose-500/50 transition-all";
-            } else if (isTempWarn) {
-                guiTempVal.className = "text-3xl sm:text-4xl font-extrabold font-mono text-amber-400";
-                guiTempTag.className = "text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300";
-                guiTempTag.textContent = "WASPADA NAIK";
-                cardTemp.className = "bg-amber-950/20 rounded-2xl p-4 border border-amber-500/40 transition-all";
-            } else {
-                guiTempVal.className = "text-3xl sm:text-4xl font-extrabold font-mono text-sky-400";
-                guiTempTag.className = "text-[11px] font-mono px-2 py-0.5 rounded bg-sky-400/10 text-sky-300";
-                guiTempTag.textContent = "BEKU OPTIMAL";
-                cardTemp.className = "bg-slate-900/90 rounded-2xl p-4 border border-sky-400/20 transition-all";
-            }
-
-            const guiDoorVal = document.getElementById('gui-door-val');
-            const guiDoorTag = document.getElementById('gui-door-tag');
-            const cardDoor = document.getElementById('card-door');
-            if (doorOpen) {
-                guiDoorVal.textContent = "TERBUKA";
-                guiDoorVal.className = "text-2xl sm:text-3xl font-extrabold font-mono text-rose-400";
-                guiDoorTag.textContent = "PINTU TERBUKA!";
-                guiDoorTag.className = "text-[11px] font-mono px-2 py-0.5 rounded bg-rose-500/20 text-rose-300";
-                cardDoor.className = "bg-rose-950/30 rounded-2xl p-4 border border-rose-500/50 transition-all";
-            } else {
-                guiDoorVal.textContent = "TERTUTUP";
-                guiDoorVal.className = "text-2xl sm:text-3xl font-extrabold font-mono text-emerald-400";
-                guiDoorTag.textContent = "SEGEL AMAN";
-                guiDoorTag.className = "text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-400/10 text-emerald-300";
-                cardDoor.className = "bg-slate-900/90 rounded-2xl p-4 border border-slate-800 transition-all";
-            }
-
-            document.getElementById('gui-curr-val').textContent = `${curr.toFixed(2)} A`;
-            document.getElementById('gui-curr-tag').textContent = curr > 4.0 ? "ARUS TINGGI" : (curr < 0.6 ? "KOMPRESOR IDLE" : "BEBAN NORMAL");
-            document.getElementById('gui-rh-val').textContent = `${rh.toFixed(1)}%`;
-            const adcRaw = Math.round((rh / 100) * 1023);
-            document.getElementById('gui-adc-val').textContent = `ADC: ${adcRaw}`;
-
-            const statusBadge = document.getElementById('gui-status-badge');
-            const statusDot = document.getElementById('gui-status-dot');
-            const statusText = document.getElementById('gui-status-text');
-            const latestEvent = document.getElementById('gui-latest-event');
-
-            if (isAlarm) {
-                statusBadge.className = "px-3.5 py-1.5 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-300 font-mono text-xs font-bold flex items-center gap-2";
-                statusDot.className = "w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping";
-                statusText.textContent = "STATUS SISTEM: ALARM!";
-                if (isTempHigh && doorOpen) {
-                    latestEvent.textContent = `BAHAYA: Suhu ${temp.toFixed(1)}°C (> ${setpoint.toFixed(1)}°C) & Pintu terbuka!`;
-                } else if (isTempHigh) {
-                    latestEvent.textContent = `ALARM SUHU: Suhu ${temp.toFixed(1)}°C melebihi batas ${setpoint.toFixed(1)}°C`;
-                } else {
-                    latestEvent.textContent = `ALARM PINTU: Pintu kargo terdeteksi terbuka!`;
-                }
-            } else if (isWarning) {
-                statusBadge.className = "px-3.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-500/50 text-amber-300 font-mono text-xs font-bold flex items-center gap-2";
-                statusDot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse";
-                statusText.textContent = "STATUS SISTEM: PERINGATAN";
-                latestEvent.textContent = `Peringatan dini: Suhu ${temp.toFixed(1)}°C mendekati batas ${setpoint.toFixed(1)}°C`;
-            } else {
-                statusBadge.className = "px-3.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-mono text-xs font-bold flex items-center gap-2";
-                statusDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
-                statusText.textContent = "STATUS SISTEM: AMAN";
-                latestEvent.textContent = `Sistem beroperasi normal pada suhu beku ${temp.toFixed(1)}°C`;
-            }
-
-            document.getElementById('lcd-page-indicator').textContent = `HAL ${lcdPage}/2`;
-            const line1 = document.getElementById('lcd-line-1');
-            const line2 = document.getElementById('lcd-line-2');
-            if (lcdPage === 1) {
-                line1.textContent = `T:${temp.toFixed(1)}C I:${curr.toFixed(2)}A`;
-                line2.textContent = `PINTU:${doorOpen ? 'BUKA ' : 'TUTUP'} ${isAlarm ? 'ALRM' : 'AMAN'}`;
-            } else {
-                line1.textContent = `RH:${rh}%  ADC:${adcRaw}`;
-                line2.textContent = `SET:${setpoint.toFixed(0)}C ${simState.hwConnected ? 'HW:ON' : 'SIM  '}`;
-            }
-
-            document.getElementById('led-green').className = !isAlarm && !isWarning
-                ? "w-4 h-4 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]"
-                : "w-4 h-4 rounded-full bg-emerald-950 border border-emerald-800";
-            document.getElementById('led-yellow').className = isWarning
-                ? "w-4 h-4 rounded-full bg-amber-400 shadow-[0_0_12px_#fbbf24] animate-pulse"
-                : "w-4 h-4 rounded-full bg-amber-950 border border-amber-800";
-            document.getElementById('led-red').className = isAlarm
-                ? "w-4 h-4 rounded-full bg-rose-500 shadow-[0_0_14px_#f43f5e] animate-ping"
-                : "w-4 h-4 rounded-full bg-rose-950 border border-rose-800";
-
-            const buzzerBox = document.getElementById('buzzer-icon-box');
-            const buzzerStatus = document.getElementById('buzzer-status');
-            const buzzerSub = document.getElementById('buzzer-sub');
-            const btnMuteText = document.getElementById('btn-mute-text');
-
-            if (isAlarm && !buzzerMuted) {
-                buzzerBox.className = "w-8 h-8 rounded-lg bg-rose-500/20 border border-rose-500/50 flex items-center justify-center text-rose-400 animate-bounce";
-                buzzerStatus.textContent = "BUNYI (BEEP!)";
-                buzzerStatus.className = "text-xs font-mono font-bold text-rose-400";
-                buzzerSub.textContent = "Alarm aktif berulang";
-                btnMuteText.textContent = "BTN 2: Mute Buzzer";
-            } else if (isAlarm && buzzerMuted) {
-                buzzerBox.className = "w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400";
-                buzzerStatus.textContent = "MUTED";
-                buzzerStatus.className = "text-xs font-mono font-bold text-amber-400";
-                buzzerSub.textContent = "Dibisukan dari kontrol";
-                btnMuteText.textContent = "BTN 2: Unmute";
-            } else {
-                buzzerBox.className = "w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-500";
-                buzzerStatus.textContent = "STANDBY";
-                buzzerStatus.className = "text-xs font-mono font-bold text-slate-400";
-                buzzerSub.textContent = "Tidak berbunyi";
-                btnMuteText.textContent = "BTN 2: Mute Buzzer";
-            }
-
-            if (logChange) {
-                appendSerialAndCsv(isAlarm ? "ALARM" : (isWarning ? "WARN" : "OK"));
-            }
-        }
-
-        function appendSerialAndCsv(alarmFlag) {
-            const timeStr = getFormattedTime();
-            const { temp, curr, rh, doorOpen, setpoint } = simState;
-            const doorStr = doorOpen ? "OPEN" : "CLOSED";
-
-            if (!simState.hwConnected) {
-                appendConsoleLog(`RX <- S1,TEMP,${temp.toFixed(1)},CURR,${curr.toFixed(2)} | S2,DOOR,${doorStr},RH,${rh}`, "text-sky-300");
-                appendConsoleLog(`TX -> ${temp.toFixed(1)},${curr.toFixed(2)},${doorStr},${rh},${alarmFlag}`, alarmFlag === 'ALARM' ? "text-rose-400 font-bold" : "text-emerald-400");
-            }
-
-            const rowObj = {
-                timestamp: timeStr,
-                temp: temp.toFixed(1),
-                curr: curr.toFixed(2),
-                door: doorStr,
-                rh: rh,
-                alarm: alarmFlag
-            };
-            simState.csvLogs.unshift(rowObj);
-            if (simState.csvLogs.length > 25) simState.csvLogs.pop();
-
-            const tbody = document.getElementById('csv-table-body');
-            tbody.innerHTML = simState.csvLogs.map(r => `
-                <tr class="hover:bg-slate-900/60">
-                    <td class="py-1.5 px-3 text-slate-400">${r.timestamp}</td>
-                    <td class="py-1.5 px-3 ${parseFloat(r.temp) > setpoint ? 'text-rose-400 font-bold' : 'text-sky-300'}">${r.temp}</td>
-                    <td class="py-1.5 px-3">${r.curr}</td>
-                    <td class="py-1.5 px-3 ${r.door === 'OPEN' ? 'text-rose-400 font-bold' : 'text-emerald-400'}">${r.door}</td>
-                    <td class="py-1.5 px-3">${r.rh}%</td>
-                    <td class="py-1.5 px-3"><span class="px-1.5 py-0.5 rounded text-[10px] ${r.alarm === 'ALARM' ? 'bg-rose-500/20 text-rose-300' : (r.alarm === 'WARN' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300')}">${r.alarm}</span></td>
-                </tr>
-            `).join('');
-
-            simState.tempHistory.push(temp);
-            if (simState.tempHistory.length > 20) simState.tempHistory.shift();
-            drawTempChart();
-        }
-
-        function downloadCSV() {
-            let csvContent = "data:text/csv;charset=utf-8,timestamp,unit_id,temperature_c,current_a,door_status,rh_percent,setpoint_c,alarm_status\n";
-            simState.csvLogs.forEach(row => {
-                csvContent += `${row.timestamp},SM-FR20048,${row.temp},${row.curr},${row.door},${row.rh},${simState.setpoint.toFixed(1)},${row.alarm}\n`;
-            });
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
-            link.setAttribute("download", "LOG_SM-FR20048.csv");
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-
-        function drawTempChart() {
-            const canvas = document.getElementById('tempChart');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            const rect = canvas.parentElement.getBoundingClientRect();
-            if (!rect.width || !rect.height) return;
-            canvas.width = rect.width;
-            canvas.height = rect.height;
-
-            const w = canvas.width;
-            const h = canvas.height;
-            const pad = 22;
-            ctx.clearRect(0, 0, w, h);
-
-            const minT = -25;
-            const maxT = 10;
-            const clamp = (v) => Math.max(minT, Math.min(maxT, v));
-            const getY = (val) => h - pad - ((clamp(val) - minT) / (maxT - minT)) * (h - pad * 2);
-
-            const alarmY = getY(simState.setpoint);
-            ctx.beginPath();
-            ctx.setLineDash([5, 5]);
-            ctx.strokeStyle = 'rgba(244, 63, 94, 0.65)';
-            ctx.lineWidth = 1.5;
-            ctx.moveTo(pad, alarmY);
-            ctx.lineTo(w - pad, alarmY);
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            const idealY = getY(-18);
-            ctx.beginPath();
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
-            ctx.lineWidth = 1;
-            ctx.moveTo(pad, idealY);
-            ctx.lineTo(w - pad, idealY);
-            ctx.stroke();
-
-            const data = simState.tempHistory;
-            if (data.length < 2) return;
-            const stepX = (w - pad * 2) / (data.length - 1);
-
-            ctx.beginPath();
-            ctx.strokeStyle = simState.temp > simState.setpoint ? '#fb7185' : '#38bdf8';
-            ctx.lineWidth = 2.5;
-            data.forEach((val, idx) => {
-                const x = pad + idx * stepX;
-                const y = getY(val);
-                if (idx === 0) ctx.moveTo(x, y);
-                else ctx.lineTo(x, y);
-            });
-            ctx.stroke();
-
-            const lastX = pad + (data.length - 1) * stepX;
-            const lastY = getY(data[data.length - 1]);
-            ctx.beginPath();
-            ctx.fillStyle = simState.temp > simState.setpoint ? '#f43f5e' : '#38bdf8';
-            ctx.arc(lastX, lastY, 4.5, 0, Math.PI * 2);
-            ctx.fill();
-        }
-
-        window.addEventListener('resize', drawTempChart);
+        // ==================== INITIALIZATION & SIMULATION LOOP ====================
+        window.addEventListener('resize', mmDrawAllCharts);
         window.onload = () => {
-            updateSimulation(true);
-            setInterval(() => {
-                document.getElementById('gui-clock').textContent = getFormattedTime() + " WIB";
-            }, 1000);
+            mmLoadSavedSettings();
+
+            // Event awal seperti pada foto Mega-Mon
+            mmAddEvent('INFO', 'SD CARD siap - pencatatan DATA.CSV aktif');
+            mmAddEvent('INFO', 'MASTER MEGA siap | USB 9600 baud | HC-05 9600 baud');
+            mmAddEvent('INFO', 'Menunggu paket sensor Nano 1 dan Nano 2');
+            mmAddEvent('INFO', 'STATUS SISTEM AMAN');
+            mmAddEvent('INFO', 'Nano 1 ONLINE - data sensor diterima');
+            mmAddEvent('INFO', 'Nano 2 ONLINE - data sensor diterima');
+            mmAddEvent('INFO', 'Status Mega: AMAN (kode 0).');
+            mmAddEvent('INFO', 'Mega menerima batas suhu/arus baru (LIMIT_OK).');
+
+            // Isi data awal grafik & tabel
+            for (let i = 0; i < 8; i++) {
+                mmState.pktOk++;
+                mmRefreshUI(true);
+            }
 
             setInterval(() => {
-                if (simState.hwConnected) return;
-                const jitter = (Math.random() - 0.5) * 0.2;
-                const displayTemp = parseFloat((simState.temp + jitter).toFixed(1));
-                const prevTemp = simState.temp;
-                simState.temp = displayTemp;
-                updateSimulation(true);
-                simState.temp = prevTemp;
-            }, 3000);
+                const now = new Date();
+                document.getElementById('mm-topbar-clock').textContent =
+                    `${now.toLocaleDateString('id-ID')}, ${now.toTimeString().split(' ')[0].replace(/:/g, '.')}`;
+
+                if (mmState.mode === 'SIM') {
+                    mmTickCounter++;
+                    mmState.pktOk++;
+                    const jitter = (Math.random() - 0.5) * 0.16;
+                    const baseEvap = mmState.evapTemp;
+                    mmState.evapTemp = parseFloat((baseEvap + jitter).toFixed(1));
+                    mmEvaluateDemoStatus();
+
+                    const shouldLog = (mmTickCounter % mmState.settings.logSec) === 0;
+                    mmRefreshUI(shouldLog);
+
+                    if (shouldLog) {
+                        const simLine = `DATA,${mmState.evapTemp.toFixed(1)},${mmState.doorTemp.toFixed(1)},${mmState.current.toFixed(2)},${mmState.doorOpen},${mmState.statusCode},${mmState.rh.toFixed(1)},${mmState.buzzerActive},${mmState.acked ? 1 : 0}`;
+                        mmAppendTerminal(`SIM << ${simLine}`, 'text-slate-400');
+                    }
+                    mmState.evapTemp = baseEvap;
+                }
+            }, 1000);
         };
     </script>
 </body>
